@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background: #f7f8fb;
+  color: #0f172a;
+}
+
+.font-mono {
+  font-family: "Space Mono", monospace;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.grid-lines {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.halo {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(24px);
+  opacity: 0.55;
+  animation: float 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.halo-a {
+  background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.65), rgba(239, 246, 255, 0));
+}
+
+.halo-b {
+  background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.55), rgba(238, 242, 255, 0));
+}
+
+.halo-c {
+  background: radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.45), rgba(248, 250, 252, 0));
+}
+
+.halo-delay-6 {
+  animation-delay: -6s;
+}
+
+.halo-delay-10 {
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 40px rgba(15, 23, 42, 0.12);
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3), 0 14px 30px rgba(15, 23, 42, 0.1);
+}
+
+.scroll-indicator {
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Library | Minimalist Future</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased">
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-lines"></div>
+    <div class="absolute inset-0">
+      <div class="halo halo-a w-[360px] h-[360px] -top-20 -left-10"></div>
+      <div class="halo halo-b halo-delay-6 w-[300px] h-[300px] top-24 right-10"></div>
+      <div class="halo halo-c halo-delay-10 w-[360px] h-[360px] bottom-10 left-1/3"></div>
+    </div>
+
+    <header class="relative z-10">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <div class="flex items-center gap-4">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-900 font-semibold">NL</div>
+          <div>
+            <p class="text-lg font-semibold">Nova Library</p>
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Minimal future</p>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+          <a href="#collections" class="hover:text-slate-900 transition">Collections</a>
+          <a href="#features" class="hover:text-slate-900 transition">Features</a>
+          <a href="#sampler" class="hover:text-slate-900 transition">Book Sampler</a>
+          <a href="#events" class="hover:text-slate-900 transition">Events</a>
+          <a href="#services" class="hover:text-slate-900 transition">Services</a>
+          <a href="#rooms" class="hover:text-slate-900 transition">Rooms</a>
+          <a href="#membership" class="hover:text-slate-900 transition">Membership</a>
+        </div>
+        <button class="rounded-full border border-slate-200 bg-white/80 px-5 py-2 text-sm font-semibold text-slate-700 hover:border-slate-300 transition">Member Access</button>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+      <section class="mx-auto max-w-6xl px-6 pt-16 pb-20 lg:pt-24">
+        <div class="grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <div class="space-y-8">
+            <div class="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.3em] text-slate-500">
+              <span class="h-2 w-2 rounded-full bg-slate-900"></span>
+              Digital access online now
+            </div>
+            <h1 class="text-4xl leading-tight text-slate-900 md:text-5xl">
+              A calm, minimalist gateway into a limitless library.
+            </h1>
+            <p class="text-lg text-slate-600">
+              Search across print, audio, and immersive media with a clean interface designed for focus, clarity, and speed.
+            </p>
+            <div class="glass flex flex-wrap items-center gap-3 rounded-3xl px-5 py-4">
+              <div class="flex-1 min-w-[220px]">
+                <label class="text-[11px] uppercase tracking-[0.25em] text-slate-400">Search the catalog</label>
+                <input id="searchInput" type="text" placeholder="Try 'urban futures' or 'quiet fiction'" class="mt-1 w-full bg-transparent text-base font-medium text-slate-900 outline-none" />
+              </div>
+              <button id="searchButton" class="rounded-2xl bg-slate-900 px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-md transition hover:scale-[1.02]">Search</button>
+            </div>
+            <div class="grid gap-4 md:grid-cols-3">
+              <div class="rounded-2xl border border-slate-200 bg-white/70 px-4 py-3">
+                <p class="text-2xl font-semibold text-slate-900">120k+</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Digital resources</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white/70 px-4 py-3">
+                <p class="text-2xl font-semibold text-slate-900">48</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Programs</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white/70 px-4 py-3">
+                <p class="text-2xl font-semibold text-slate-900">96%</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-500">Member trust</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="glass rounded-[32px] p-8 glow">
+              <div class="flex items-center justify-between">
+                <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Live spaces</p>
+                <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-700">Open</span>
+              </div>
+              <h2 class="mt-6 text-2xl text-slate-900">Immersive reading lounges with quiet, adaptive lighting.</h2>
+              <p class="mt-4 text-sm text-slate-500">Reserve study pods, stream sessions, and sync your membership across every device.</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">Audio labs</span>
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">Hybrid salons</span>
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600">Creative studios</span>
+              </div>
+              <div class="mt-8 grid grid-cols-2 gap-4 text-sm">
+                <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Open hours</p>
+                  <p class="font-semibold text-slate-800">7 AM - 10 PM</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Remote access</p>
+                  <p class="font-semibold text-slate-800">24/7</p>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -bottom-8 left-8 hidden md:block">
+              <div class="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.3em] text-slate-500 scroll-indicator">Scroll</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Curated collections</p>
+              <h2 class="text-3xl text-slate-900">Future-ready reading paths</h2>
+            </div>
+            <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 transition hover:border-slate-300">Browse all</button>
+          </div>
+          <div id="collectionGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <section id="features" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up space-y-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Library features</p>
+            <h2 class="text-3xl text-slate-900">Minimal tools, maximal intelligence.</h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">AI discovery</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Contextual recommendations</h3>
+              <p class="mt-2 text-sm text-slate-500">Surface reading paths based on intent, mood, and past checkouts.</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Adaptive spaces</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Smart lounge booking</h3>
+              <p class="mt-2 text-sm text-slate-500">Reserve quiet pods, focus rooms, or collaborative tables in seconds.</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Seamless sync</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Cross-device reading</h3>
+              <p class="mt-2 text-sm text-slate-500">Continue where you left off across tablets, phones, and desktops.</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Voice control</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Hands-free navigation</h3>
+              <p class="mt-2 text-sm text-slate-500">Ask for titles, summaries, or availability using natural language.</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Immersive audio</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Spatial listening suites</h3>
+              <p class="mt-2 text-sm text-slate-500">Listen with studio-quality sound in curated ambient environments.</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Data vault</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Private research storage</h3>
+              <p class="mt-2 text-sm text-slate-500">Securely save annotations, bibliographies, and multimedia clips.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sampler" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Book sampler</p>
+              <h2 class="text-3xl text-slate-900">Fresh arrivals & future classics.</h2>
+            </div>
+            <button id="shuffleSampler" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600 transition hover:border-slate-300">Shuffle list</button>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2">
+            <div class="glass rounded-[28px] p-6">
+              <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Featured read</p>
+              <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white">
+                <img id="featureCover" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80" alt="Featured book cover" class="h-48 w-full object-cover" />
+              </div>
+              <h3 id="featureTitle" class="mt-4 text-2xl text-slate-900">Atlas of Tomorrow</h3>
+              <p id="featureDesc" class="mt-3 text-sm text-slate-500">A visually rich roadmap of climate-resilient cities and communities.</p>
+              <div class="mt-4 flex flex-wrap gap-3 text-xs uppercase tracking-[0.2em] text-slate-500">
+                <button id="featureTag" class="topic-filter rounded-full border border-slate-200 bg-white px-3 py-1">Design</button>
+                <span id="featureFormat" class="rounded-full border border-slate-200 bg-white px-3 py-1">eBook + Audio</span>
+              </div>
+              <button class="mt-6 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white">Preview chapter</button>
+            </div>
+            <div class="grid gap-4">
+              <div class="rounded-[24px] border border-slate-200 bg-white/80 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Now trending</p>
+                <h4 class="mt-2 text-lg font-semibold text-slate-900">Quiet Cities, Loud Futures</h4>
+                <p class="mt-2 text-sm text-slate-500">Urban design essays for the next decade.</p>
+              </div>
+              <div class="rounded-[24px] border border-slate-200 bg-white/80 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Staff pick</p>
+                <h4 class="mt-2 text-lg font-semibold text-slate-900">The Soft Algorithm</h4>
+                <p class="mt-2 text-sm text-slate-500">Human-centered AI stories and reflections.</p>
+              </div>
+              <div class="rounded-[24px] border border-slate-200 bg-white/80 p-4">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">New arrivals</p>
+                <h4 class="mt-2 text-lg font-semibold text-slate-900">Oceans of Data</h4>
+                <p class="mt-2 text-sm text-slate-500">A guide to ethical analytics and research.</p>
+              </div>
+            </div>
+          </div>
+          <div id="bookGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </section>
+
+      <section id="events" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div class="space-y-6">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Community events</p>
+            <h2 class="text-3xl text-slate-900">Minimal spaces for maximal conversations.</h2>
+            <p class="text-slate-600">Join hybrid salons, author AMAs, and research clinics streamed in high fidelity.</p>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div class="hover-lift rounded-3xl border border-slate-200 bg-white/80 p-5">
+                <p class="text-xs font-semibold text-slate-500">APR 12</p>
+                <h3 class="mt-2 font-semibold text-slate-900">Future of Libraries</h3>
+                <p class="text-sm text-slate-500">Keynote with global innovators.</p>
+              </div>
+              <div class="hover-lift rounded-3xl border border-slate-200 bg-white/80 p-5">
+                <p class="text-xs font-semibold text-slate-500">APR 18</p>
+                <h3 class="mt-2 font-semibold text-slate-900">Poetry in Motion</h3>
+                <p class="text-sm text-slate-500">A live spoken-word evening.</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-[32px] p-7">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Upcoming sessions</p>
+            <ul class="mt-4 space-y-4 text-sm">
+              <li class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                <span>Designing with Data</span>
+                <span class="text-xs text-slate-400">Apr 22</span>
+              </li>
+              <li class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                <span>Family Storytime</span>
+                <span class="text-xs text-slate-400">Apr 26</span>
+              </li>
+              <li class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
+                <span>Research Clinic</span>
+                <span class="text-xs text-slate-400">May 01</span>
+              </li>
+            </ul>
+            <button class="mt-6 w-full rounded-2xl bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white">Reserve a seat</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up grid gap-6 lg:grid-cols-3">
+          <div class="rounded-[32px] border border-slate-200 bg-white/80 p-7">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Services</p>
+            <h3 class="mt-3 text-2xl text-slate-900">Quiet tools for deep work.</h3>
+            <p class="mt-4 text-sm text-slate-500">Research support, maker labs, and virtual concierge services.</p>
+          </div>
+          <div class="hover-lift rounded-[32px] border border-slate-200 bg-white/80 p-6">
+            <h4 class="text-lg font-semibold">Personalized Research</h4>
+            <p class="mt-2 text-sm text-slate-500">Book 1:1 sessions with librarians for precision reading lists.</p>
+            <button class="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-900">Schedule support →</button>
+          </div>
+          <div class="hover-lift rounded-[32px] border border-slate-200 bg-white/80 p-6">
+            <h4 class="text-lg font-semibold">Digital Lending</h4>
+            <p class="mt-2 text-sm text-slate-500">Borrow eBooks, audiobooks, and streaming media instantly.</p>
+            <button class="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-900">Start borrowing →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="rooms" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Library rooms</p>
+              <h2 class="text-3xl text-slate-900">Reserve focused spaces for teams and events.</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <button class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">Availability map</button>
+              <button class="rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Book a room</button>
+            </div>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Discussion room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Discussion 1</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 6 guests · Hybrid ready · Whiteboard.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-emerald-600">Available 10:00 - 16:00</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Discussion room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Discussion 2</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 8 guests · Smart display · Video calls.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-emerald-600">Available 09:00 - 13:00</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Discussion room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Discussion 3</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 10 guests · Acoustic panels · Mood lighting.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-emerald-600">Available 14:00 - 19:00</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Seminar room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Seminar A</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 40 guests · Stage setup · Streaming.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-amber-600">Limited slots</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Seminar room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Seminar B</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 30 guests · Hybrid mics · Projection.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-emerald-600">Available 11:00 - 17:00</p>
+            </div>
+            <div class="hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6">
+              <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Meeting room</p>
+              <h3 class="mt-3 text-lg font-semibold text-slate-900">Meeting Room</h3>
+              <p class="mt-2 text-sm text-slate-500">Capacity 12 guests · Secure display · Catering ready.</p>
+              <p class="mt-4 text-xs uppercase tracking-[0.2em] text-emerald-600">Available 08:00 - 18:00</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="membership" class="mx-auto max-w-6xl px-6 pb-24">
+        <div class="fade-up grid gap-10 lg:grid-cols-[1fr_1fr]">
+          <div class="glass rounded-[32px] p-8">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Membership</p>
+            <h3 class="mt-3 text-3xl text-slate-900">Join the Nova Library community.</h3>
+            <p class="mt-4 text-sm text-slate-500">Get a digital library card in minutes and unlock your dashboard.</p>
+            <form id="memberForm" class="mt-6 space-y-4">
+              <div>
+                <label class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Full name</label>
+                <input required type="text" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-slate-400" placeholder="Avery Chen" />
+              </div>
+              <div>
+                <label class="text-[11px] uppercase tracking-[0.2em] text-slate-400">Email address</label>
+                <input required type="email" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-slate-400" placeholder="you@email.com" />
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="flex-1 rounded-2xl bg-slate-900 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white">Create membership</button>
+                <button type="button" class="flex-1 rounded-2xl border border-slate-200 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">View benefits</button>
+              </div>
+            </form>
+          </div>
+          <div class="space-y-6">
+            <div class="hover-lift rounded-[32px] border border-slate-200 bg-white/80 p-6">
+              <h4 class="text-lg font-semibold">Member dashboard</h4>
+              <p class="mt-2 text-sm text-slate-500">Track loans, discover recommendations, and manage reservations.</p>
+            </div>
+            <div class="hover-lift rounded-[32px] border border-slate-200 bg-white/80 p-6">
+              <h4 class="text-lg font-semibold">Flexible access</h4>
+              <p class="mt-2 text-sm text-slate-500">Use your card across partner libraries and digital archives.</p>
+            </div>
+            <div class="hover-lift rounded-[32px] border border-slate-200 bg-white/80 p-6">
+              <h4 class="text-lg font-semibold">Community rewards</h4>
+              <p class="mt-2 text-sm text-slate-500">Earn points for attending events and contributing reviews.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-slate-200 bg-white/70">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-10 text-xs uppercase tracking-[0.2em] text-slate-500">
+        <div>
+          <p class="font-semibold text-slate-900">Nova Library</p>
+          <p class="normal-case text-sm text-slate-500">Connecting curiosity with knowledge.</p>
+        </div>
+        <div class="flex flex-wrap gap-6">
+          <a href="#" class="hover:text-slate-900">Accessibility</a>
+          <a href="#" class="hover:text-slate-900">Privacy</a>
+          <a href="#" class="hover:text-slate-900">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+  <script>const collections = [
+  {
+    title: "Climate Fiction",
+    description: "Speculative stories imagining resilient futures.",
+    tag: "Trending",
+    color: "border border-emerald-200 text-emerald-700"
+  },
+  {
+    title: "Design & Innovation",
+    description: "From UX strategy to creative leadership.",
+    tag: "Editor’s pick",
+    color: "border border-indigo-200 text-indigo-700"
+  },
+  {
+    title: "Mindful Living",
+    description: "Psychology, wellness, and balanced routines.",
+    tag: "Popular",
+    color: "border border-amber-200 text-amber-700"
+  },
+  {
+    title: "Civic Futures",
+    description: "Urban planning, policy, and community change.",
+    tag: "New",
+    color: "border border-rose-200 text-rose-700"
+  },
+  {
+    title: "Creative Coding",
+    description: "Interactive art and modern web development.",
+    tag: "Featured",
+    color: "border border-sky-200 text-sky-700"
+  },
+  {
+    title: "World Literature",
+    description: "Global voices and award-winning classics.",
+    tag: "Collection",
+    color: "border border-violet-200 text-violet-700"
+  },
+  {
+    title: "Architecture Futures",
+    description: "Designing resilient cities and adaptive structures.",
+    tag: "New",
+    color: "border border-teal-200 text-teal-700"
+  },
+  {
+    title: "Sonic Rituals",
+    description: "Ambient listening and the science of focus.",
+    tag: "Popular",
+    color: "border border-cyan-200 text-cyan-700"
+  },
+  {
+    title: "Ethics of AI",
+    description: "Guides for building humane intelligent systems.",
+    tag: "Spotlight",
+    color: "border border-fuchsia-200 text-fuchsia-700"
+  }
+];
+
+const bookSamples = [
+  {
+    title: "Atlas of Tomorrow",
+    description: "A visually rich roadmap of climate-resilient cities and communities.",
+    tag: "Design",
+    format: "eBook + Audio",
+    cover: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Quiet Cities, Loud Futures",
+    description: "Urban design essays for the next decade.",
+    tag: "Urbanism",
+    format: "Print + eBook",
+    cover: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "The Soft Algorithm",
+    description: "Human-centered AI stories and reflections.",
+    tag: "Technology",
+    format: "Audio",
+    cover: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Oceans of Data",
+    description: "A guide to ethical analytics and research.",
+    tag: "Research",
+    format: "Print + Audio",
+    cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Whispering Forests",
+    description: "Eco-poetry and immersive soundscapes.",
+    tag: "Poetry",
+    format: "eBook",
+    cover: "https://images.unsplash.com/photo-1455885661740-29cbf08a42fa?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Signals & Silhouettes",
+    description: "Speculative fiction set in solar cities.",
+    tag: "Fiction",
+    format: "Print",
+    cover: "https://images.unsplash.com/photo-1524578271613-d550eacf6093?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "The Memory Loom",
+    description: "Essays on memory, archives, and digital heritage.",
+    tag: "Essays",
+    format: "eBook",
+    cover: "https://images.unsplash.com/photo-1496104679561-38b3b4d66a8b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Daylight Systems",
+    description: "A practical manual for circadian-friendly spaces.",
+    tag: "Wellness",
+    format: "Print + eBook",
+    cover: "https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Microlabs",
+    description: "Hands-on experiments for creative coders.",
+    tag: "Creative",
+    format: "eBook",
+    cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Temporal Gardens",
+    description: "Landscape design for future climates.",
+    tag: "Design",
+    format: "Print",
+    cover: "https://images.unsplash.com/photo-1520174691701-bc555a3404ca?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "Resonant Worlds",
+    description: "Audio essays exploring the psychology of sound.",
+    tag: "Audio",
+    format: "Audio + eBook",
+    cover: "https://images.unsplash.com/photo-1473755504818-b72b6dfdc226?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    title: "The Quiet Relay",
+    description: "Mysteries unfolding inside a floating archive.",
+    tag: "Mystery",
+    format: "Print + eBook",
+    cover: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=800&q=80"
+  }
+];
+
+const grid = document.getElementById("collectionGrid");
+const bookGrid = document.getElementById("bookGrid");
+const featureTitle = document.getElementById("featureTitle");
+const featureDesc = document.getElementById("featureDesc");
+const featureTag = document.getElementById("featureTag");
+const featureFormat = document.getElementById("featureFormat");
+const featureCover = document.getElementById("featureCover");
+const shuffleSampler = document.getElementById("shuffleSampler");
+
+const renderCollections = (items) => {
+  grid.innerHTML = "";
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "hover-lift rounded-[28px] border border-slate-200 bg-white/80 p-6 fade-up";
+    card.style.transitionDelay = `${index * 60}ms`;
+    card.innerHTML = `
+      <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${item.color}">${item.tag}</div>
+      <h3 class="mt-4 text-lg font-semibold text-slate-900">${item.title}</h3>
+      <p class="mt-2 text-sm text-slate-500">${item.description}</p>
+      <button class="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-900">Explore →</button>
+    `;
+    grid.appendChild(card);
+  });
+  requestAnimationFrame(() => {
+    document.querySelectorAll("#collectionGrid .fade-up").forEach((card) => card.classList.add("visible"));
+  });
+};
+
+renderCollections(collections);
+
+const renderBookSamples = (items) => {
+  bookGrid.innerHTML = "";
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "hover-lift rounded-[24px] border border-slate-200 bg-white/80 p-4 fade-up";
+    card.style.transitionDelay = `${index * 40}ms`;
+    card.innerHTML = `
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <img src="${item.cover}" alt="${item.title} cover" class="h-36 w-full object-cover" loading="lazy" />
+      </div>
+      <button class="topic-filter mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500" data-topic="${item.tag}">${item.tag}</button>
+      <h4 class="mt-3 text-base font-semibold text-slate-900">${item.title}</h4>
+      <p class="mt-2 text-sm text-slate-500">${item.description}</p>
+      <p class="mt-3 text-xs uppercase tracking-[0.2em] text-slate-400">${item.format}</p>
+    `;
+    bookGrid.appendChild(card);
+  });
+  requestAnimationFrame(() => {
+    document.querySelectorAll("#bookGrid .fade-up").forEach((card) => card.classList.add("visible"));
+  });
+};
+
+const updateFeaturedBook = (item) => {
+  featureTitle.textContent = item.title;
+  featureDesc.textContent = item.description;
+  featureTag.textContent = item.tag;
+  featureTag.setAttribute("data-topic", item.tag);
+  featureFormat.textContent = item.format;
+  featureCover.src = item.cover;
+  featureCover.alt = `${item.title} cover`;
+};
+
+const shuffleBooks = () => {
+  const shuffled = [...bookSamples].sort(() => Math.random() - 0.5);
+  updateFeaturedBook(shuffled[0]);
+  renderBookSamples(shuffled.slice(1, 9));
+};
+
+shuffleBooks();
+
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+
+const filterBooksByTopic = (topic) => {
+  if (!topic) {
+    renderBookSamples(bookSamples.slice(0, 8));
+    return;
+  }
+  const filteredBooks = bookSamples.filter((item) => item.tag.toLowerCase() === topic.toLowerCase());
+  renderBookSamples(filteredBooks.length ? filteredBooks : bookSamples.slice(0, 8));
+};
+
+const runSearch = () => {
+  const term = searchInput.value.toLowerCase().trim();
+  if (!term) {
+    renderCollections(collections);
+    renderBookSamples(bookSamples.slice(0, 8));
+    return;
+  }
+  const filtered = collections.filter((item) =>
+    [item.title, item.description, item.tag].some((field) => field.toLowerCase().includes(term))
+  );
+  const filteredBooks = bookSamples.filter((item) =>
+    [item.title, item.description, item.tag, item.format].some((field) => field.toLowerCase().includes(term))
+  );
+  renderCollections(filtered.length ? filtered : collections);
+  renderBookSamples(filteredBooks.length ? filteredBooks : bookSamples.slice(0, 8));
+};
+
+searchButton.addEventListener("click", runSearch);
+searchInput.addEventListener("input", runSearch);
+shuffleSampler.addEventListener("click", shuffleBooks);
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest(".topic-filter");
+  if (!target) return;
+  event.preventDefault();
+  const topic = target.dataset.topic || target.textContent;
+  filterBooksByTopic(topic);
+});
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+
+document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+
+document.getElementById("memberForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const button = event.target.querySelector("button[type='submit']");
+  button.textContent = "Welcome aboard!";
+  button.classList.add("bg-emerald-500");
+  setTimeout(() => {
+    button.textContent = "Create membership";
+    button.classList.remove("bg-emerald-500");
+  }, 2400);
+  event.target.reset();
+});
+
+</script>
+</body>
+</html>
