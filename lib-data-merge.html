@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Merge Tool Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *{font-family:'Inter',sans-serif;box-sizing:border-box}
+        :root{--bg:#f8fafc;--bg2:#ffffff;--bg3:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--text2:#475569;--text3:#94a3b8;--accent:#6366f1;--accent2:#818cf8;--accent-bg:#eef2ff;--accent-border:#c7d2fe}
+        [data-theme="dark"]{--bg:#0b1120;--bg2:#151d2e;--bg3:#1e293b;--border:#2a3a52;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--accent:#818cf8;--accent2:#a5b4fc;--accent-bg:#1e1b4b;--accent-border:#3730a3}
+        body{background:var(--bg);color:var(--text);transition:background .3s,color .3s}
+        .card{background:var(--bg2);border-color:var(--border);transition:all .3s}
+        .card-alt{background:var(--bg3)}
+        .txt2{color:var(--text2)}.txt3{color:var(--text3)}
+        .border-t{border-color:var(--border)}.input-t{background:var(--bg2);border-color:var(--border);color:var(--text)}
+        .fade-in{animation:fadeIn .3s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .slide-in{animation:slideIn .35s ease-out}
+        @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+        .pop-in{animation:popIn .3s cubic-bezier(.175,.885,.32,1.275)}
+        @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+        .bounce-in{animation:bounceIn .5s cubic-bezier(.175,.885,.32,1.275)}
+        @keyframes bounceIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+        .pulse-glow{animation:pulseGlow 2s ease-in-out infinite}
+        @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.4)}50%{box-shadow:0 0 0 8px rgba(99,102,241,0)}}
+        .merge-arrow{animation:arrowPulse 1.5s ease-in-out infinite}
+        @keyframes arrowPulse{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+        .success-check{animation:checkDraw .6s ease-out forwards}
+        @keyframes checkDraw{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
+        .toast{animation:toastIn .4s ease-out,toastOut .4s ease-in 2.6s forwards}
+        @keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(10px)}}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .spinner{animation:spin .8s linear infinite}
+        @keyframes confettiFall{0%{transform:translateY(-100vh) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+        .confetti-piece{position:fixed;top:-10px;z-index:200;pointer-events:none;animation:confettiFall linear forwards}
+        .item{transition:all .15s ease}.item:hover{transform:translateX(3px)}
+        .item.selected{background:var(--accent-bg);border-color:var(--accent) !important}
+        .group-card{transition:all .2s ease;cursor:pointer}
+        .group-card:hover{transform:translateY(-2px);box-shadow:0 8px 25px -5px rgba(0,0,0,.1)}
+        .sb::-webkit-scrollbar{width:5px}.sb::-webkit-scrollbar-track{background:transparent}.sb::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+        [data-theme="dark"] .sb::-webkit-scrollbar-thumb{background:#475569}
+        .kbd{display:inline-flex;align-items:center;padding:2px 6px;font-size:11px;font-weight:600;background:var(--bg3);border:1px solid var(--border);border-radius:4px;box-shadow:0 1px 0 var(--border);font-family:monospace}
+        .tab-btn{transition:all .2s}.tab-btn.active{background:var(--accent);color:white;box-shadow:0 2px 8px rgba(99,102,241,.3)}
+        .ctx-menu{position:fixed;z-index:100;min-width:200px}
+        .stat-card{transition:all .2s ease}.stat-card:hover{transform:translateY(-2px)}
+        .step-conn{transition:background-color .5s ease}
+        input[type="range"]{-webkit-appearance:none;height:6px;border-radius:3px;background:var(--bg3);outline:none}
+        input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 2px 6px rgba(99,102,241,.3)}
+        .entity-tab{position:relative;transition:all .2s;border:2px solid transparent}
+        .entity-tab.active{border-color:var(--accent);background:var(--accent-bg);box-shadow:0 4px 12px rgba(99,102,241,.15)}
+        .entity-tab:not(.active):hover{border-color:var(--border);transform:translateY(-1px)}
+        .entity-tab .badge{background:var(--bg3);color:var(--text3);font-size:10px;padding:1px 6px;border-radius:99px;font-weight:700}
+        .entity-tab.active .badge{background:var(--accent);color:white}
+        .ring-pulse{animation:ringPulse 2s ease-in-out infinite}
+        @keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.3)}50%{box-shadow:0 0 0 6px rgba(99,102,241,0)}}
+        @keyframes slideDown{from{opacity:0;max-height:0}to{opacity:1;max-height:500px}}
+        .slide-down{animation:slideDown .3s ease-out}
+    </style>
+</head>
+<body class="min-h-screen">
+
+<!-- ============ HEADER ============ -->
+<header class="card border-b sticky top-0 z-50 shadow-sm" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11v6m-3-3h6"/></svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight">Data Merge <span class="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Tool Pro</span></h1>
+                <p class="text-[11px] txt3">Bersihkan data duplikat — Publisher, Author, Kota, Subjek</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="showHistory()" class="h-8 text-xs px-3 rounded-lg font-medium transition-colors flex items-center gap-1 hover:bg-indigo-50" style="color:var(--accent)" title="Riwayat (Ctrl+H)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="hidden sm:inline">Riwayat</span>
+            </button>
+            <button onclick="showImportExport()" class="h-8 text-xs text-emerald-600 hover:bg-emerald-50 px-3 rounded-lg font-medium transition-colors flex items-center gap-1" title="Import/Export (Ctrl+E)">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span class="hidden sm:inline">I/O</span>
+            </button>
+            <button onclick="showShortcuts()" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3 transition-colors" title="Shortcuts (?)">?</button>
+            <button onclick="toggleDark()" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3 transition-colors" title="Dark Mode (Ctrl+D)" id="darkBtn">🌙</button>
+            <button onclick="showSettings()" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3 transition-colors" title="Settings">⚙️</button>
+        </div>
+    </div>
+</header>
+
+<!-- ============ ENTITY TABS ============ -->
+<div class="max-w-6xl mx-auto px-4 mt-4">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="entityTabs"></div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="max-w-6xl mx-auto px-4 mt-3">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="dashboard"></div>
+</div>
+
+<!-- ============ STEPPER ============ -->
+<div class="max-w-6xl mx-auto px-4 mt-3 mb-2">
+    <div class="flex items-center justify-center gap-0" id="stepper"></div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main class="max-w-6xl mx-auto px-4 pb-28">
+
+    <!-- STEP 1 -->
+    <section id="step1" class="fade-in">
+        <div class="card rounded-2xl shadow-sm border overflow-hidden mt-3" style="border-color:var(--border)">
+            <!-- Smart Detection Banner -->
+            <div class="px-4 py-3 border-b flex items-center justify-between flex-wrap gap-2" style="background:var(--accent-bg);border-color:var(--accent-border)">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg flex items-center justify-center text-lg" id="scanIcon">🔍</div>
+                    <div>
+                        <p class="text-xs font-bold" id="scanTitle">Deteksi Cerdas Duplikat</p>
+                        <p class="text-[10px] txt3" id="scanDesc">Otomatis mengelompokkan data yang mirip</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="runScan()" id="scanBtn" class="text-xs text-white px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 pulse-glow" style="background:var(--accent)">
+                        🔍 Scan Duplikat
+                    </button>
+                    <button onclick="batchMergeAll()" id="batchBtn" class="hidden text-xs bg-red-500 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-red-600 transition-colors flex items-center gap-1.5">
+                        ⚡ Auto-Merge Semua
+                    </button>
+                </div>
+            </div>
+            <!-- Smart Groups -->
+            <div id="groupsPanel" class="hidden border-b" style="border-color:var(--border)">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold flex items-center gap-2">📦 Grup Duplikat <span id="groupBadge" class="text-[10px] px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-bg);color:var(--accent)"></span></h3>
+                        <button onclick="hideGroups()" class="text-xs txt3 hover:text-red-500 px-2 py-1 rounded-lg hover:bg-red-50">✕ Tutup</button>
+                    </div>
+                    <div id="groupsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[280px] overflow-y-auto sb"></div>
+                </div>
+            </div>
+            <!-- Search & Filter -->
+            <div class="p-3 card-alt border-b" style="border-color:var(--border)">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-1">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 txt3 text-sm">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Cari..." class="w-full pl-9 pr-9 py-2 border rounded-xl text-sm focus:outline-none focus:ring-2 input-t" style="--tw-ring-color:var(--accent)" oninput="render()">
+                        <button onclick="document.getElementById('searchInput').value='';render()" class="absolute right-3 top-1/2 -translate-y-1/2 txt3 hover:text-red-400 text-sm">✕</button>
+                    </div>
+                    <div class="flex gap-2 items-center">
+                        <select id="sortSel" onchange="render()" class="text-xs px-3 py-2 border rounded-xl input-t focus:outline-none" style="border-color:var(--border)">
+                            <option value="name-asc">Nama A-Z</option>
+                            <option value="name-desc">Nama Z-A</option>
+                            <option value="count-desc">Jumlah ↓</option>
+                            <option value="count-asc">Jumlah ↑</option>
+                        </select>
+                        <select id="filterSel" onchange="render()" class="text-xs px-3 py-2 border rounded-xl input-t focus:outline-none" style="border-color:var(--border)">
+                            <option value="all">Semua</option>
+                            <option value="0-10">0-10</option>
+                            <option value="11-50">11-50</option>
+                            <option value="51-100">51-100</option>
+                            <option value="100+">100+</option>
+                        </select>
+                        <div class="flex border rounded-xl overflow-hidden" style="border-color:var(--border)">
+                            <button onclick="setView('list')" id="vList" class="px-2 py-1.5 text-xs transition-colors" style="background:var(--accent);color:white">☰</button>
+                            <button onclick="setView('grid')" id="vGrid" class="px-2 py-1.5 text-xs transition-colors card txt2">▦</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mt-2">
+                    <span class="text-[11px] txt3" id="filterInfo"></span>
+                    <div class="flex gap-2 text-[11px]">
+                        <button onclick="selectAll()" class="font-semibold hover:underline" style="color:var(--accent)">Pilih Semua</button>
+                        <span class="txt3">|</span>
+                        <button onclick="invertSel()" class="text-amber-600 font-semibold hover:underline">Balik</button>
+                        <span class="txt3">|</span>
+                        <button onclick="deselectAll()" class="txt3 hover:text-red-500 font-medium">Batal Pilih</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Item List -->
+            <div id="itemList" class="max-h-[380px] overflow-y-auto sb p-2"></div>
+            <!-- Bottom Bar -->
+            <div class="p-3 card-alt border-t" style="border-color:var(--border)">
+                <div class="flex items-center justify-between">
+                    <div id="selSummary" class="flex items-center gap-2 flex-wrap"><span class="text-sm txt3">Belum ada yang dipilih</span></div>
+                    <button id="btnNext1" onclick="goStep(2)" disabled class="px-5 py-2.5 text-white text-sm font-bold rounded-xl disabled:bg-gray-300 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg disabled:shadow-none" style="background:var(--accent)">
+                        Lanjut <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" class="hidden">
+        <div class="card rounded-2xl shadow-sm border overflow-hidden mt-3 slide-in" style="border-color:var(--border)">
+            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 px-5 py-4 border-b border-emerald-100">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">✏️</div>
+                    <div>
+                        <p class="text-sm font-bold text-emerald-900" id="step2Title">Langkah 2: Tentukan Nama yang Benar</p>
+                        <p class="text-xs text-emerald-700 mt-0.5">Pilih salah satu nama yang sudah ada, atau ketik nama baru</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-5">
+                <div class="mb-5">
+                    <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-2 block" id="tagLabel">Yang akan digabung:</label>
+                    <div id="selTags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="border-t pt-5" style="border-color:var(--border)">
+                    <div class="flex flex-col items-center mb-4">
+                        <div class="merge-arrow txt3 mb-1"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div>
+                        <span class="text-[10px] font-extrabold txt3 uppercase tracking-[.2em]">Digabung menjadi</span>
+                    </div>
+                    <!-- AI Suggestion -->
+                    <div id="aiSuggest" class="hidden mb-4 rounded-xl p-3 border" style="background:var(--accent-bg);border-color:var(--accent-border)">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span>⭐</span><span class="text-xs font-bold">Rekomendasi Nama Terbaik</span>
+                        </div>
+                        <p class="text-[11px] txt2 mb-2">Dipilih berdasarkan jumlah terbanyak & format penulisan terbaik:</p>
+                        <div id="aiSuggestBtns" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-2 block">Pilih dari nama yang ada:</label>
+                    <div id="quickSel" class="flex flex-wrap gap-2 mb-4"></div>
+                    <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-2 block">Atau ketik nama baru:</label>
+                    <div class="relative">
+                        <input type="text" id="targetInput" placeholder="Ketik nama yang benar..." class="w-full px-4 py-3 border-2 rounded-xl text-base font-bold focus:outline-none focus:ring-2 input-t transition-all" style="--tw-ring-color:var(--accent)" oninput="updatePreview()">
+                        <button onclick="capitalizeTarget()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs card-alt txt2 px-2 py-1 rounded-lg hover:bg-gray-200 font-bold border" style="border-color:var(--border)" title="Auto Capitalize">Aa</button>
+                    </div>
+                    <div id="targetPreview" class="mt-3 hidden">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 flex items-center gap-3">
+                            <span class="text-emerald-600 text-lg">✓</span>
+                            <div>
+                                <p class="text-xs text-emerald-600 font-medium" id="previewLabel">Nama target:</p>
+                                <p id="previewName" class="text-lg font-extrabold text-emerald-900"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="nameValid" class="mt-2 hidden text-xs flex items-center gap-2"></div>
+                </div>
+            </div>
+            <div class="p-4 card-alt border-t flex items-center justify-between" style="border-color:var(--border)">
+                <button onclick="goStep(1)" class="px-4 py-2.5 txt2 text-sm font-medium rounded-xl hover:bg-gray-200 transition-all">← Kembali</button>
+                <button id="btnNext2" onclick="goStep(3)" disabled class="px-5 py-2.5 text-white text-sm font-bold rounded-xl disabled:bg-gray-300 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg disabled:shadow-none" style="background:var(--accent)">
+                    Review →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" class="hidden">
+        <div class="card rounded-2xl shadow-sm border overflow-hidden mt-3 slide-in" style="border-color:var(--border)">
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-4 border-b border-amber-100">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">🔍</div>
+                    <div>
+                        <p class="text-sm font-bold text-amber-900">Langkah 3: Review & Konfirmasi Merge</p>
+                        <p class="text-xs text-amber-700 mt-0.5">Periksa kembali sebelum merge dilakukan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-5">
+                <div class="flex justify-center mb-4">
+                    <div class="inline-flex rounded-xl p-1 card-alt">
+                        <button onclick="setReviewTab('merge')" id="rMerge" class="tab-btn active px-4 py-1.5 rounded-lg text-xs font-bold">Merge View</button>
+                        <button onclick="setReviewTab('before')" id="rBefore" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-bold txt3">Before</button>
+                        <button onclick="setReviewTab('after')" id="rAfter" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-bold txt3">After</button>
+                    </div>
+                </div>
+                <div id="diagram"></div>
+                <div id="mergeStats" class="mt-4 grid grid-cols-3 gap-3"></div>
+                <!-- Confirm -->
+                <div id="confirmSec" class="mt-5 bg-red-50 border border-red-200 rounded-xl p-4">
+                    <div class="flex items-start gap-3 mb-3">
+                        <span class="text-red-500 text-lg mt-0.5">⚠️</span>
+                        <div>
+                            <p class="text-sm font-bold text-red-800">Konfirmasi Merge</p>
+                            <p class="text-xs text-red-600 mt-0.5">Ketik "<span id="confirmHint" class="font-bold"></span>" untuk mengaktifkan tombol merge</p>
+                        </div>
+                    </div>
+                    <input type="text" id="confirmInput" placeholder="Ketik nama target di sini..." class="w-full px-4 py-2.5 border-2 border-red-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500 input-t" oninput="checkConfirm()">
+                </div>
+            </div>
+            <div class="p-4 card-alt border-t flex items-center justify-between" style="border-color:var(--border)">
+                <button onclick="goStep(2)" class="px-4 py-2.5 txt2 text-sm font-medium rounded-xl hover:bg-gray-200">← Kembali</button>
+                <button id="btnMerge" onclick="executeMerge()" disabled class="px-6 py-2.5 bg-gradient-to-r from-red-500 to-red-600 text-white text-sm font-extrabold rounded-xl hover:from-red-600 hover:to-red-700 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed transition-all flex items-center gap-2 shadow-lg shadow-red-500/30 disabled:shadow-none">
+                    ⚡ Merge Sekarang
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS -->
+    <section id="successPanel" class="hidden">
+        <div class="card rounded-2xl shadow-sm border overflow-hidden mt-3 bounce-in" style="border-color:var(--border)">
+            <div class="p-8 text-center">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">✅</div>
+                <h2 class="text-2xl font-black mb-2">Merge Berhasil! 🎉</h2>
+                <p class="txt2 text-sm mb-6" id="successMsg"></p>
+                <div id="successDetail" class="card-alt rounded-xl p-4 text-left mb-6 max-w-md mx-auto border" style="border-color:var(--border)"></div>
+                <div class="flex items-center justify-center gap-3 flex-wrap">
+                    <button onclick="resetAll()" class="px-6 py-2.5 text-white text-sm font-bold rounded-xl transition-all shadow-lg" style="background:var(--accent)">Merge Lagi</button>
+                    <button onclick="undoLast()" class="px-6 py-2.5 bg-amber-500 text-white text-sm font-bold rounded-xl hover:bg-amber-600 transition-all flex items-center gap-1.5">↩️ Undo</button>
+                    <button onclick="showHistory()" class="px-6 py-2.5 card-alt txt2 text-sm font-medium rounded-xl border" style="border-color:var(--border)">Riwayat</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ============ FAB ============ -->
+<div class="fixed bottom-6 right-6 flex flex-col gap-2 z-40">
+    <button onclick="showAddItem()" class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-full shadow-lg shadow-indigo-500/30 flex items-center justify-center hover:scale-110 transition-transform text-2xl" title="Tambah Data (Ctrl+N)">+</button>
+</div>
+
+<!-- ============ MODALS ============ -->
+
+<!-- History -->
+<div id="historyModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('historyModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border)">
+            <div><h3 class="text-lg font-extrabold">📜 Riwayat Merge</h3><p class="text-xs txt3">Semua merge yang pernah dilakukan</p></div>
+            <div class="flex items-center gap-2">
+                <select id="historyFilter" onchange="renderHistory()" class="text-xs px-2 py-1 border rounded-lg input-t" style="border-color:var(--border)">
+                    <option value="all">Semua Tipe</option>
+                    <option value="publisher">Publisher</option>
+                    <option value="author">Author</option>
+                    <option value="place">Kota Terbit</option>
+                    <option value="subject">Subjek</option>
+                </select>
+                <button onclick="clearHistory()" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1 rounded-lg font-medium">Hapus Semua</button>
+                <button onclick="closeModal('historyModal')" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3">✕</button>
+            </div>
+        </div>
+        <div id="historyContent" class="p-4 overflow-y-auto max-h-[60vh] sb"></div>
+    </div>
+</div>
+
+<!-- Add Item -->
+<div id="addModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('addModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b" style="border-color:var(--border)">
+            <h3 class="text-lg font-extrabold" id="addTitle">Tambah Data</h3>
+            <p class="text-xs txt3" id="addDesc"></p>
+        </div>
+        <div class="p-5 space-y-3">
+            <div>
+                <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-1 block" id="addNameLabel">Nama</label>
+                <input type="text" id="newName" placeholder="Nama..." class="w-full px-4 py-2.5 border-2 rounded-xl text-sm input-t focus:outline-none focus:ring-2" style="border-color:var(--border);--tw-ring-color:var(--accent)" onkeydown="if(event.key==='Enter')addItem()">
+                <p id="addWarn" class="text-[10px] text-amber-600 mt-1 hidden"></p>
+            </div>
+            <div>
+                <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-1 block">Jumlah Buku</label>
+                <input type="number" id="newCount" placeholder="0" min="0" class="w-full px-4 py-2.5 border-2 rounded-xl text-sm input-t focus:outline-none focus:ring-2" style="border-color:var(--border);--tw-ring-color:var(--accent)" onkeydown="if(event.key==='Enter')addItem()">
+            </div>
+        </div>
+        <div class="p-4 card-alt border-t flex justify-end gap-2" style="border-color:var(--border)">
+            <button onclick="closeModal('addModal')" class="px-4 py-2 txt2 text-sm font-medium rounded-xl hover:bg-gray-200">Batal</button>
+            <button onclick="addItem()" class="px-5 py-2 text-white text-sm font-bold rounded-xl" style="background:var(--accent)">Tambah</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Item -->
+<div id="editModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('editModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b" style="border-color:var(--border)"><h3 class="text-lg font-extrabold" id="editTitle">Edit Data</h3></div>
+        <div class="p-5 space-y-3">
+            <input type="hidden" id="editId">
+            <div>
+                <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-1 block">Nama</label>
+                <input type="text" id="editName" class="w-full px-4 py-2.5 border-2 rounded-xl text-sm input-t focus:outline-none focus:ring-2" style="border-color:var(--border);--tw-ring-color:var(--accent)" onkeydown="if(event.key==='Enter')saveEdit()">
+            </div>
+            <div>
+                <label class="text-[10px] font-bold txt3 uppercase tracking-wider mb-1 block">Jumlah Buku</label>
+                <input type="number" id="editCount" min="0" class="w-full px-4 py-2.5 border-2 rounded-xl text-sm input-t focus:outline-none focus:ring-2" style="border-color:var(--border);--tw-ring-color:var(--accent)" onkeydown="if(event.key==='Enter')saveEdit()">
+            </div>
+        </div>
+        <div class="p-4 card-alt border-t flex justify-between" style="border-color:var(--border)">
+            <button onclick="deleteItem()" class="px-4 py-2 text-red-600 text-sm font-medium rounded-xl hover:bg-red-50 flex items-center gap-1">🗑️ Hapus</button>
+            <div class="flex gap-2">
+                <button onclick="closeModal('editModal')" class="px-4 py-2 txt2 text-sm font-medium rounded-xl hover:bg-gray-200">Batal</button>
+                <button onclick="saveEdit()" class="px-5 py-2 text-white text-sm font-bold rounded-xl" style="background:var(--accent)">Simpan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Import/Export -->
+<div id="ioModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('ioModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border)">
+            <div><h3 class="text-lg font-extrabold">📦 Import / Export</h3><p class="text-xs txt3" id="ioEntityLabel"></p></div>
+            <button onclick="closeModal('ioModal')" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3">✕</button>
+        </div>
+        <div class="p-5">
+            <div class="flex mb-4 card-alt rounded-xl p-1">
+                <button onclick="setIOTab('import')" id="ioImport" class="tab-btn active flex-1 py-2 rounded-lg text-xs font-bold">Import</button>
+                <button onclick="setIOTab('export')" id="ioExport" class="tab-btn flex-1 py-2 rounded-lg text-xs font-bold txt3">Export</button>
+            </div>
+            <div id="importPanel">
+                <p class="text-xs txt2 mb-2">Tempel data (satu per baris). Format: <code class="card-alt px-1 rounded text-[11px]">nama | jumlah_buku</code> atau hanya <code class="card-alt px-1 rounded text-[11px]">nama</code></p>
+                <textarea id="importData" rows="8" placeholder="Gramedia Pustaka Utama | 245&#10;Erlangga | 178" class="w-full px-4 py-3 border-2 rounded-xl text-xs font-mono input-t focus:outline-none focus:ring-2 sb" style="border-color:var(--border);--tw-ring-color:var(--accent)"></textarea>
+                <div class="flex gap-2 mt-3">
+                    <button onclick="importText()" class="flex-1 px-4 py-2.5 text-white text-sm font-bold rounded-xl" style="background:var(--accent)">Import Teks</button>
+                    <label class="flex-1 px-4 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded-xl hover:bg-emerald-700 cursor-pointer text-center">
+                        Upload File<input type="file" accept=".csv,.txt,.json" class="hidden" onchange="importFile(event)">
+                    </label>
+                </div>
+                <div class="mt-3 flex items-center gap-2">
+                    <input type="checkbox" id="importReplace" class="w-4 h-4 rounded accent-indigo-600">
+                    <label for="importReplace" class="text-xs txt2">Ganti semua data (jika tidak, akan ditambahkan)</label>
+                </div>
+            </div>
+            <div id="exportPanel" class="hidden">
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="expJSON()" class="p-4 border-2 rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition-all text-center group" style="border-color:var(--border)">
+                        <div class="text-2xl mb-1">📦</div><p class="text-sm font-bold">JSON</p><p class="text-[10px] txt3">Semua data + riwayat</p>
+                    </button>
+                    <button onclick="expCSV()" class="p-4 border-2 rounded-xl hover:border-emerald-400 hover:bg-emerald-50 transition-all text-center group" style="border-color:var(--border)">
+                        <div class="text-2xl mb-1">📊</div><p class="text-sm font-bold">CSV</p><p class="text-[10px] txt3">Spreadsheet-ready</p>
+                    </button>
+                    <button onclick="expClip()" class="p-4 border-2 rounded-xl hover:border-purple-400 hover:bg-purple-50 transition-all text-center group" style="border-color:var(--border)">
+                        <div class="text-2xl mb-1">📋</div><p class="text-sm font-bold">Clipboard</p><p class="text-[10px] txt3">Copy to clipboard</p>
+                    </button>
+                    <button onclick="expSQL()" class="p-4 border-2 rounded-xl hover:border-amber-400 hover:bg-amber-50 transition-all text-center group" style="border-color:var(--border)">
+                        <div class="text-2xl mb-1">🗄️</div><p class="text-sm font-bold">SQL</p><p class="text-[10px] txt3">Update queries</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shortcuts -->
+<div id="shortcutsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('shortcutsModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border)">
+            <h3 class="text-lg font-extrabold">⌨️ Keyboard Shortcuts</h3>
+            <button onclick="closeModal('shortcutsModal')" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3">✕</button>
+        </div>
+        <div class="p-5 space-y-3">
+            <div class="flex justify-between"><span class="text-sm txt2">Cari data</span><kbd class="kbd">Ctrl+F</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Tambah data</span><kbd class="kbd">Ctrl+N</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Dark mode</span><kbd class="kbd">Ctrl+D</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Riwayat</span><kbd class="kbd">Ctrl+H</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Import/Export</span><kbd class="kbd">Ctrl+E</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Scan duplikat</span><kbd class="kbd">Ctrl+G</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Ganti tipe: 1-4</span><kbd class="kbd">Alt+1..4</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Pilih range</span><kbd class="kbd">Shift+Click</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Shortcuts</span><kbd class="kbd">?</kbd></div>
+            <div class="flex justify-between"><span class="text-sm txt2">Tutup modal</span><kbd class="kbd">Esc</kbd></div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings -->
+<div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:var(--border)">
+            <h3 class="text-lg font-extrabold">⚙️ Pengaturan</h3>
+            <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center txt3">✕</button>
+        </div>
+        <div class="p-5 space-y-5">
+            <div>
+                <label class="text-xs font-bold txt2 mb-2 block">Sensitivitas Deteksi Duplikat</label>
+                <input type="range" id="sensRange" min="30" max="90" value="60" class="w-full" oninput="document.getElementById('sensVal').textContent=this.value+'%'">
+                <div class="flex justify-between text-[10px] txt3 mt-1">
+                    <span>Longgar (banyak)</span><span id="sensVal" class="font-bold" style="color:var(--accent)">60%</span><span>Ketat (sedikit)</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                <div><p class="text-sm font-semibold">Konfirmasi Ketik</p><p class="text-[11px] txt3">Wajib ketik nama target sebelum merge</p></div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfgConfirm" checked class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                </label>
+            </div>
+            <div class="flex items-center justify-between">
+                <div><p class="text-sm font-semibold">Ignore Prefix</p><p class="text-[11px] txt3">"PT","Penerbit","CV","Prof","Dr" dianggap sama</p></div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfgPrefix" checked class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                </label>
+            </div>
+            <div class="flex items-center justify-between">
+                <div><p class="text-sm font-semibold">Confetti 🎊</p><p class="text-[11px] txt3">Efek selebrasi saat merge berhasil</p></div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfgConfetti" checked class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                </label>
+            </div>
+            <button onclick="resetAllData()" class="w-full px-4 py-2.5 border-2 border-red-300 text-red-600 text-sm font-bold rounded-xl hover:bg-red-50">🗑️ Reset Semua Data ke Default</button>
+        </div>
+    </div>
+</div>
+
+<!-- Batch Modal -->
+<div id="batchModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal('batchModal')">
+    <div class="card rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] overflow-hidden pop-in">
+        <div class="px-5 py-4 border-b" style="border-color:var(--border)">
+            <h3 class="text-lg font-extrabold">⚡ Auto-Merge Semua Grup</h3>
+            <p class="text-xs txt3">Review semua merge otomatis</p>
+        </div>
+        <div id="batchContent" class="p-4 overflow-y-auto max-h-[50vh] sb"></div>
+        <div class="p-4 card-alt border-t flex items-center justify-between" style="border-color:var(--border)">
+            <button onclick="closeModal('batchModal')" class="px-4 py-2 txt2 text-sm font-medium rounded-xl hover:bg-gray-200">Batal</button>
+            <button onclick="execBatch()" class="px-5 py-2.5 bg-gradient-to-r from-red-500 to-red-600 text-white text-sm font-extrabold rounded-xl shadow-lg">⚡ Merge Semua</button>
+        </div>
+    </div>
+</div>
+
+<!-- Context Menu -->
+<div id="ctxMenu" class="ctx-menu card rounded-xl shadow-2xl border overflow-hidden hidden py-1" style="border-color:var(--border)">
+    <button onclick="ctxEdit()" class="w-full px-4 py-2.5 text-left text-sm hover:bg-indigo-50 flex items-center gap-2.5">✏️ Edit</button>
+    <button onclick="ctxDup()" class="w-full px-4 py-2.5 text-left text-sm hover:bg-indigo-50 flex items-center gap-2.5">📋 Duplikat</button>
+    <button onclick="ctxFindSimilar()" class="w-full px-4 py-2.5 text-left text-sm hover:bg-indigo-50 flex items-center gap-2.5">🔍 Cari yang Mirip</button>
+    <div class="border-t my-1" style="border-color:var(--border)"></div>
+    <button onclick="ctxDel()" class="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2.5">🗑️ Hapus</button>
+</div>
+
+<!-- Toast -->
+<div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none"></div>
+
+<script>
+// ===== HELPERS =====
+const esc = s => { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; };
+const $=id=>document.getElementById(id);
+
+// ===== ENTITY CONFIG =====
+const ENTITIES = {
+    publisher: {
+        label:'Publisher', icon:'🏢', color:'indigo', countLabel:'buku',
+        desc:'Penerbit buku',
+        sample:[
+            {id:1,name:"Gramedia Pustaka Utama",count:245},{id:2,name:"Gramedia pustaka utama",count:12},{id:3,name:"gramedia pustaka",count:5},{id:4,name:"PT Gramedia Pustaka Utama",count:89},
+            {id:5,name:"Erlangga",count:178},{id:6,name:"erlangga",count:8},{id:7,name:"Penerbit Erlangga",count:34},
+            {id:8,name:"Mizan",count:156},{id:9,name:"Mizan Pustaka",count:45},{id:10,name:"mizan media",count:3},
+            {id:11,name:"Kompas Media",count:98},{id:12,name:"Kompas",count:23},{id:13,name:"Penerbit Buku Kompas",count:67},
+            {id:14,name:"Republika",count:89},{id:15,name:"Republika Penerbit",count:11},
+            {id:16,name:"Bentang Pustaka",count:134},{id:17,name:"bentang pustaka",count:7},{id:18,name:"PT Bentang Pustaka",count:28},
+            {id:19,name:"Deepublish",count:201},{id:20,name:"deepublish",count:15},{id:21,name:"Deep publish",count:4},
+            {id:22,name:"Kanisius",count:112},{id:23,name:"Penerbit Kanisius",count:33},
+            {id:24,name:"Andi Publisher",count:167},{id:25,name:"Andi Offset",count:45},{id:26,name:"andi publisher",count:9},
+            {id:27,name:"Prenada Media",count:88},{id:28,name:"Prenadamedia Group",count:56},{id:29,name:"prenada",count:3},
+            {id:30,name:"Elex Media Komputindo",count:198},{id:31,name:"elex media",count:6},
+            {id:32,name:"Pustaka Pelajar",count:87},{id:33,name:"pustaka pelajar",count:4},
+            {id:34,name:"Grasindo",count:143},{id:35,name:"PT Grasindo",count:22},
+        ]
+    },
+    author: {
+        label:'Author', icon:'✍️', color:'violet', countLabel:'buku',
+        desc:'Penulis / pengarang buku',
+        sample:[
+            {id:1,name:"Andrea Hirata",count:12},{id:2,name:"andrea hirata",count:3},{id:3,name:"Andrea hirata",count:1},
+            {id:4,name:"Tere Liye",count:45},{id:5,name:"tere liye",count:8},{id:6,name:"Tere liye",count:2},
+            {id:7,name:"Pramoedya Ananta Toer",count:34},{id:8,name:"Pramoedya A. Toer",count:5},{id:9,name:"pramoedya ananta toer",count:2},
+            {id:10,name:"Dee Lestari",count:18},{id:11,name:"Dewi Lestari",count:12},{id:12,name:"dee lestari",count:1},
+            {id:13,name:"Habiburrahman El Shirazy",count:22},{id:14,name:"Habiburrahman El-Shirazy",count:8},{id:15,name:"Habiburahman El Shirazy",count:3},
+            {id:16,name:"Ahmad Fuadi",count:15},{id:17,name:"A. Fuadi",count:4},{id:18,name:"ahmad fuadi",count:1},
+            {id:19,name:"Raditya Dika",count:11},{id:20,name:"raditya dika",count:2},{id:21,name:"Raditya dika",count:1},
+            {id:22,name:"Fiersa Besari",count:8},{id:23,name:"fiersa besari",count:2},
+            {id:24,name:"Boy Candra",count:14},{id:25,name:"boy candra",count:3},
+            {id:26,name:"Sapardi Djoko Damono",count:20},{id:27,name:"Sapardi D. Damono",count:6},{id:28,name:"sapardi djoko damono",count:1},
+            {id:29,name:"Eka Kurniawan",count:9},{id:30,name:"eka kurniawan",count:2},
+            {id:31,name:"Leila S. Chudori",count:7},{id:32,name:"Leila Chudori",count:4},{id:33,name:"leila s chudori",count:1},
+        ]
+    },
+    place: {
+        label:'Kota Terbit', icon:'📍', color:'emerald', countLabel:'buku',
+        desc:'Kota / tempat terbit buku',
+        sample:[
+            {id:1,name:"Jakarta",count:890},{id:2,name:"jakarta",count:45},{id:3,name:"JAKARTA",count:12},{id:4,name:"DKI Jakarta",count:8},
+            {id:5,name:"Bandung",count:234},{id:6,name:"bandung",count:15},{id:7,name:"Kota Bandung",count:3},
+            {id:8,name:"Yogyakarta",count:345},{id:9,name:"yogyakarta",count:22},{id:10,name:"Jogjakarta",count:56},{id:11,name:"Jogja",count:18},{id:12,name:"DIY Yogyakarta",count:4},
+            {id:13,name:"Surabaya",count:167},{id:14,name:"surabaya",count:11},{id:15,name:"Kota Surabaya",count:3},
+            {id:16,name:"Semarang",count:98},{id:17,name:"semarang",count:7},
+            {id:18,name:"Malang",count:87},{id:19,name:"malang",count:5},{id:20,name:"Kota Malang",count:2},
+            {id:21,name:"Depok",count:112},{id:22,name:"depok",count:9},
+            {id:23,name:"Bogor",count:56},{id:24,name:"bogor",count:4},
+            {id:25,name:"Tangerang",count:45},{id:26,name:"tangerang",count:3},{id:27,name:"Kota Tangerang",count:1},{id:28,name:"Tangerang Selatan",count:22},
+            {id:29,name:"Surakarta",count:67},{id:30,name:"Solo",count:34},{id:31,name:"solo",count:5},
+            {id:32,name:"Medan",count:78},{id:33,name:"medan",count:6},
+            {id:34,name:"Makassar",count:54},{id:35,name:"makassar",count:4},{id:36,name:"Ujung Pandang",count:8},
+        ]
+    },
+    subject: {
+        label:'Subjek / Topik', icon:'🏷️', color:'amber', countLabel:'buku',
+        desc:'Topik / subjek / kategori buku',
+        sample:[
+            {id:1,name:"Fiksi",count:456},{id:2,name:"fiksi",count:23},{id:3,name:"Fiction",count:34},{id:4,name:"Fiksi Umum",count:12},
+            {id:5,name:"Sejarah",count:234},{id:6,name:"sejarah",count:15},{id:7,name:"History",count:8},{id:8,name:"Sejarah Indonesia",count:67},
+            {id:9,name:"Agama Islam",count:345},{id:10,name:"agama islam",count:22},{id:11,name:"Islam",count:89},{id:12,name:"Keislaman",count:34},
+            {id:13,name:"Komputer",count:167},{id:14,name:"komputer",count:11},{id:15,name:"Computer Science",count:45},{id:16,name:"Ilmu Komputer",count:23},
+            {id:17,name:"Ekonomi",count:198},{id:18,name:"ekonomi",count:14},{id:19,name:"Economy",count:5},{id:20,name:"Ilmu Ekonomi",count:34},
+            {id:21,name:"Hukum",count:156},{id:22,name:"hukum",count:9},{id:23,name:"Ilmu Hukum",count:23},{id:24,name:"Law",count:7},
+            {id:25,name:"Psikologi",count:134},{id:26,name:"psikologi",count:8},{id:27,name:"Psychology",count:12},
+            {id:28,name:"Pendidikan",count:267},{id:29,name:"pendidikan",count:18},{id:30,name:"Education",count:15},{id:31,name:"Ilmu Pendidikan",count:45},
+            {id:32,name:"Sastra",count:112},{id:33,name:"sastra",count:6},{id:34,name:"Sastra Indonesia",count:34},{id:35,name:"Literature",count:8},
+            {id:36,name:"Manajemen",count:145},{id:37,name:"manajemen",count:11},{id:38,name:"Management",count:18},
+        ]
+    }
+};
+
+const ENTITY_KEYS = Object.keys(ENTITIES);
+
+// ===== STATE =====
+let curEntity = localStorage.getItem('curEntity') || 'publisher';
+let allData = {}; // { publisher:[...], author:[...], ... }
+let selected = new Set();
+let targetName = "";
+let curStep = 1;
+let history = JSON.parse(localStorage.getItem('mergeHistory') || '[]');
+let nextIds = {};
+let viewMode = localStorage.getItem('viewMode') || 'list';
+let ctxId = null;
+let lastIdx = -1;
+let cachedGroups = [];
+let isDark = localStorage.getItem('darkMode') === 'true';
+
+// ===== INIT =====
+function init() {
+    ENTITY_KEYS.forEach(k => {
+        const saved = localStorage.getItem('data_' + k);
+        allData[k] = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(ENTITIES[k].sample));
+        nextIds[k] = Math.max(...allData[k].map(d => d.id), 0) + 1;
+    });
+    if (isDark) applyDark(true);
+    renderEntityTabs();
+    setView(viewMode);
+    render();
+    renderDash();
+    renderStepper();
+}
+
+// ===== ENTITY =====
+function getData() { return allData[curEntity]; }
+function setData(d) { allData[curEntity] = d; localStorage.setItem('data_' + curEntity, JSON.stringify(d)); }
+function getCfg() { return ENTITIES[curEntity]; }
+function getNextId() { return nextIds[curEntity]++; }
+
+function switchEntity(key) {
+    if (curEntity === key) return;
+    curEntity = key;
+    localStorage.setItem('curEntity', key);
+    selected.clear(); targetName = ""; curStep = 1; lastIdx = -1; cachedGroups = [];
+    $('searchInput').value = '';
+    renderEntityTabs();
+    render();
+    renderDash();
+    renderStepper();
+    hideGroups();
+    $('batchBtn').classList.add('hidden');
+    ['step1','step2','step3','successPanel'].forEach(id => $(id).classList.add('hidden'));
+    $('step1').classList.remove('hidden');
+    updateSelSummary();
+    toast(`Beralih ke ${ENTITIES[key].icon} ${ENTITIES[key].label}`, 'info');
+}
+
+function renderEntityTabs() {
+    const cfg = getCfg();
+    $('entityTabs').innerHTML = ENTITY_KEYS.map(k => {
+        const e = ENTITIES[k];
+        const cnt = allData[k].length;
+        const active = k === curEntity;
+        return `<button onclick="switchEntity('${k}')" class="entity-tab ${active?'active':''} rounded-xl p-3 card text-left flex items-center gap-3">
+            <span class="text-2xl">${e.icon}</span>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold truncate">${e.label}</p>
+                <p class="text-[10px] txt3 truncate">${e.desc}</p>
+            </div>
+            <span class="badge">${cnt}</span>
+        </button>`;
+    }).join('');
+    // Update dynamic labels
+    $('scanTitle').textContent = `Deteksi Duplikat ${cfg.label}`;
+    $('scanDesc').textContent = `Otomatis mengelompokkan ${cfg.label.toLowerCase()} yang mirip`;
+}
+
+// ===== DARK MODE =====
+function toggleDark() { isDark = !isDark; applyDark(isDark); localStorage.setItem('darkMode', isDark); }
+function applyDark(d) { document.documentElement.setAttribute('data-theme', d?'dark':'light'); $('darkBtn').textContent = d?'☀️':'🌙'; isDark = d; }
+
+// ===== DASHBOARD =====
+function renderDash() {
+    const data = getData(), cfg = getCfg();
+    const totalCount = data.reduce((s,d) => s+d.count, 0);
+    const groups = detectGroups();
+    const suspect = groups.reduce((s,g) => s+g.length, 0);
+    const quality = data.length > 0 ? Math.max(0, Math.round(100 - (suspect/data.length)*100)) : 100;
+    const qc = quality > 70 ? ['green','✅'] : quality > 40 ? ['amber','🟡'] : ['red','🔴'];
+    $('dashboard').innerHTML = `
+        <div class="stat-card card rounded-xl p-3 border" style="border-color:var(--border)">
+            <div class="flex items-center gap-2 mb-1"><span class="text-sm">${cfg.icon}</span><span class="text-[10px] font-bold txt3 uppercase tracking-wider">${cfg.label}</span></div>
+            <p class="text-2xl font-black" style="color:var(--accent)">${data.length}</p>
+        </div>
+        <div class="stat-card card rounded-xl p-3 border" style="border-color:var(--border)">
+            <div class="flex items-center gap-2 mb-1"><span class="text-sm">📚</span><span class="text-[10px] font-bold txt3 uppercase tracking-wider">Total Buku</span></div>
+            <p class="text-2xl font-black text-emerald-600">${totalCount.toLocaleString()}</p>
+        </div>
+        <div class="stat-card card rounded-xl p-3 border cursor-pointer" style="border-color:var(--border)" onclick="runScan()">
+            <div class="flex items-center gap-2 mb-1"><span class="text-sm">⚠️</span><span class="text-[10px] font-bold txt3 uppercase tracking-wider">Duplikat</span></div>
+            <p class="text-2xl font-black text-amber-600">${groups.length} <span class="text-xs font-medium txt3">grup</span></p>
+        </div>
+        <div class="stat-card card rounded-xl p-3 border" style="border-color:var(--border)">
+            <div class="flex items-center gap-2 mb-1"><span class="text-sm">${qc[1]}</span><span class="text-[10px] font-bold txt3 uppercase tracking-wider">Kualitas</span></div>
+            <p class="text-2xl font-black text-${qc[0]}-600">${quality}%</p>
+        </div>`;
+}
+
+// ===== SIMILARITY =====
+function normalize(name) {
+    let n = name.toLowerCase().trim();
+    if ($('cfgPrefix')?.checked !== false) {
+        n = n.replace(/^(pt\.?\s*|cv\.?\s*|penerbit\s+|buku\s+|toko\s+|percetakan\s+|prof\.?\s*|dr\.?\s*|ir\.?\s*|kota\s+|kabupaten\s+|kab\.?\s*|dki\s+|diy\s+|ilmu\s+)/gi, '');
+    }
+    return n.replace(/[^a-z0-9]/g, '');
+}
+function sim(a, b) {
+    const na = normalize(a), nb = normalize(b);
+    if (na === nb) return 1;
+    if (na.length > 2 && nb.length > 2 && (na.includes(nb) || nb.includes(na))) return 0.85;
+    const len = Math.max(na.length, nb.length);
+    if (len === 0) return 1;
+    const biA = bigrams(na), biB = bigrams(nb);
+    let inter = 0;
+    const cnt = {};
+    biB.forEach(b => cnt[b] = (cnt[b]||0)+1);
+    biA.forEach(a => { if (cnt[a] > 0) { inter++; cnt[a]--; } });
+    const dice = biA.length+biB.length > 0 ? (2*inter)/(biA.length+biB.length) : 0;
+    const lev = 1 - levDist(na, nb)/len;
+    return Math.max(dice, lev);
+}
+function bigrams(s) { const b=[]; for(let i=0;i<s.length-1;i++) b.push(s.substring(i,i+2)); return b; }
+function levDist(a,b) {
+    const m=a.length, n=b.length;
+    if(!m) return n; if(!n) return m;
+    const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+    for(let i=0;i<=m;i++) dp[i][0]=i;
+    for(let j=0;j<=n;j++) dp[0][j]=j;
+    for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
+        dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]!==b[j-1]?1:0));
+    return dp[m][n];
+}
+function detectGroups() {
+    const data = getData();
+    const thr = (parseInt($('sensRange')?.value)||60)/100;
+    const par = {};
+    data.forEach(d => par[d.id]=d.id);
+    function find(x){return par[x]===x?x:(par[x]=find(par[x]))}
+    function union(a,b){par[find(a)]=find(b)}
+    for(let i=0;i<data.length;i++) for(let j=i+1;j<data.length;j++)
+        if(sim(data[i].name,data[j].name)>=thr) union(data[i].id,data[j].id);
+    const gm={};
+    data.forEach(d=>{const r=find(d.id);if(!gm[r])gm[r]=[];gm[r].push(d)});
+    return Object.values(gm).filter(g=>g.length>1);
+}
+
+// ===== SCAN =====
+function runScan() {
+    const btn=$('scanBtn');
+    btn.innerHTML='<span class="spinner inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full"></span> Scanning...';
+    setTimeout(()=>{
+        cachedGroups=detectGroups();
+        btn.innerHTML='🔍 Scan Duplikat';
+        const panel=$('groupsPanel'),list=$('groupsList'),cfg=getCfg();
+        if(!cachedGroups.length){
+            panel.classList.remove('hidden');
+            list.innerHTML='<div class="col-span-2 text-center py-6 txt3"><p class="text-lg mb-1">🎉</p><p class="text-sm font-medium">Tidak ada duplikat terdeteksi!</p><p class="text-xs mt-1">Data ${esc(cfg.label)} sudah bersih</p></div>';
+            $('batchBtn').classList.add('hidden');
+            toast('Tidak ada duplikat ditemukan','success'); return;
+        }
+        panel.classList.remove('hidden');
+        $('groupBadge').textContent=cachedGroups.length+' grup';
+        $('batchBtn').classList.remove('hidden');
+        list.innerHTML=cachedGroups.map((g,gi)=>{
+            const total=g.reduce((s,d)=>s+d.count,0);
+            const best=g.reduce((a,b)=>a.count>b.count?a:b);
+            const sc=Math.round(sim(g[0].name,g[g.length>1?1:0].name)*100);
+            return `<div class="group-card card border-2 rounded-xl p-3 hover:border-indigo-400" style="border-color:var(--border)" data-gi="${gi}">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--accent)">Grup ${gi+1}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full font-bold" style="background:var(--accent-bg);color:var(--accent)">${sc}% mirip</span>
+                </div>
+                <div class="space-y-1 mb-2">${g.map(d=>`
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="truncate font-medium ${d.id===best.id?'text-emerald-700 font-bold':'txt2'}">${d.id===best.id?'★ ':''}${esc(d.name)}</span>
+                        <span class="txt3 ml-2 flex-shrink-0">${d.count}</span>
+                    </div>`).join('')}
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] txt3">${total} ${cfg.countLabel}</span>
+                    <span class="text-[10px] font-bold" style="color:var(--accent)">Pilih Grup →</span>
+                </div>
+            </div>`;
+        }).join('');
+        list.querySelectorAll('.group-card').forEach(c=>c.addEventListener('click',()=>selGroup(parseInt(c.dataset.gi))));
+        toast(`${cachedGroups.length} grup duplikat ${cfg.label} terdeteksi!`,'info');
+    },300);
+}
+function selGroup(gi){
+    if(gi>=cachedGroups.length)return;
+    deselectAll();
+    cachedGroups[gi].forEach(d=>selected.add(d.id));
+    hideGroups(); render(); updateSelSummary();
+    toast(`${cachedGroups[gi].length} ${getCfg().label} dipilih dari grup`,'success');
+}
+function hideGroups(){$('groupsPanel').classList.add('hidden')}
+
+// ===== BATCH MERGE =====
+function batchMergeAll(){
+    if(!cachedGroups.length){runScan();return}
+    const cfg=getCfg();
+    $('batchContent').innerHTML=cachedGroups.map((g,gi)=>{
+        const best=g.reduce((a,b)=>a.count>b.count?a:b);
+        const total=g.reduce((s,d)=>s+d.count,0);
+        const others=g.filter(d=>d.id!==best.id);
+        return `<div class="p-3 rounded-xl border mb-2 card" style="border-color:var(--border)">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-extrabold uppercase" style="color:var(--accent)">Grup ${gi+1}</span>
+                <span class="text-[10px] font-bold text-emerald-600">${total} ${cfg.countLabel}</span>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="text-emerald-500">✓</span>
+                <span class="text-sm font-bold text-emerald-800">${esc(best.name)}</span>
+                <span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">TARGET</span>
+            </div>
+            ${others.map(d=>`<div class="flex items-center gap-2"><span class="text-red-400 text-xs">✗</span><span class="text-xs txt3 line-through">${esc(d.name)}</span><span class="text-[10px] txt3">(${d.count})</span></div>`).join('')}
+        </div>`;
+    }).join('')+`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3">
+        <p class="text-xs font-bold text-amber-800">⚠️ Ringkasan:</p>
+        <p class="text-xs text-amber-700 mt-1">${cachedGroups.length} grup akan di-merge. ${getCfg().label} dengan buku terbanyak menjadi target.</p>
+        <p class="text-xs text-amber-700 mt-1">Total ${cachedGroups.reduce((s,g)=>s+g.length-1,0)} data akan dihapus.</p>
+    </div>`;
+    openModal('batchModal');
+}
+function execBatch(){
+    let data=getData(), cnt=0, cfg=getCfg();
+    cachedGroups.forEach(g=>{
+        const best=g.reduce((a,b)=>a.count>b.count?a:b);
+        const total=g.reduce((s,d)=>s+d.count,0);
+        const origData=g.map(d=>({name:d.name,count:d.count}));
+        data=data.filter(d=>!g.some(x=>x.id===d.id));
+        data.push({id:getNextId(),name:best.name,count:total});
+        history.unshift({id:Date.now()+cnt,date:new Date().toLocaleString('id-ID'),entity:curEntity,merged:g.map(d=>d.name),target:best.name,totalCount:total,removedCount:g.length-1,originalData:origData});
+        cnt++;
+    });
+    setData(data); localStorage.setItem('mergeHistory',JSON.stringify(history));
+    closeModal('batchModal'); hideGroups(); cachedGroups=[]; $('batchBtn').classList.add('hidden');
+    render(); renderDash(); renderEntityTabs();
+    if($('cfgConfetti')?.checked!==false) confetti();
+    toast(`🎉 ${cnt} grup ${cfg.label} berhasil di-merge!`,'success');
+}
+
+// ===== RENDER LIST =====
+function getFiltered(){
+    const data=getData(), search=$('searchInput').value.toLowerCase().trim();
+    const sort=$('sortSel').value, filter=$('filterSel').value;
+    let f=[...data];
+    if(search) f=f.filter(d=>d.name.toLowerCase().includes(search));
+    if(filter!=='all'){
+        if(filter==='100+') f=f.filter(d=>d.count>=100);
+        else { const [mn,mx]=filter.split('-').map(Number); f=f.filter(d=>d.count>=mn&&d.count<=mx); }
+    }
+    f.sort((a,b)=>{
+        const aS=selected.has(a.id)?0:1, bS=selected.has(b.id)?0:1;
+        if(aS!==bS) return aS-bS;
+        switch(sort){
+            case 'name-asc':return a.name.localeCompare(b.name);
+            case 'name-desc':return b.name.localeCompare(a.name);
+            case 'count-desc':return b.count-a.count;
+            case 'count-asc':return a.count-b.count;
+            default:return 0;
+        }
+    });
+    return {filtered:f,search};
+}
+function render(){
+    const {filtered,search}=getFiltered(), data=getData(), cfg=getCfg();
+    $('filterInfo').textContent = search||$('filterSel').value!=='all' ? `${filtered.length} dari ${data.length} ${cfg.label}` : `${data.length} ${cfg.label}`;
+    const list=$('itemList');
+    if(!filtered.length){list.innerHTML='<div class="text-center py-12 txt3"><p class="text-3xl mb-2 opacity-30">🔍</p><p class="text-sm font-medium">Tidak ditemukan</p></div>';return}
+    if(viewMode==='grid') list.innerHTML=`<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${filtered.map((d,i)=>gridItem(d,search,i)).join('')}</div>`;
+    else list.innerHTML=filtered.map((d,i)=>listItem(d,search,i)).join('');
+    list.querySelectorAll('[data-did]').forEach(el=>{
+        el.addEventListener('click',e=>{if(e.target.closest('[data-act]'))return;handleClick(parseInt(el.dataset.did),parseInt(el.dataset.idx),e)});
+        el.addEventListener('contextmenu',e=>{e.preventDefault();showCtx(e,parseInt(el.dataset.did))});
+    });
+    list.querySelectorAll('[data-act="edit"]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openEdit(parseInt(b.dataset.tid))}));
+}
+function listItem(d,search,idx){
+    const s=selected.has(d.id), cfg=getCfg();
+    return `<div class="item ${s?'selected':''} p-2.5 rounded-xl border-2 ${s?'':'border-transparent hover:border-gray-200'} cursor-pointer mb-1 flex items-center gap-3 group" data-did="${d.id}" data-idx="${idx}" ${s?'style="border-color:var(--accent)"':''}>
+        <div class="w-5 h-5 rounded-md border-2 ${s?'border-indigo-600':'border-gray-300 group-hover:border-indigo-400'} flex items-center justify-center flex-shrink-0 transition-all" ${s?'style="background:var(--accent);border-color:var(--accent)"':''}>
+            ${s?'<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>':''}
+        </div>
+        <div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">${hl(esc(d.name),search)}</p></div>
+        <span class="text-[11px] ${s?'font-semibold':'txt3'} px-2 py-0.5 rounded-full flex-shrink-0 ${s?'':'card-alt'}" ${s?'style="background:var(--accent-bg);color:var(--accent)"':''}>${d.count} ${cfg.countLabel}</span>
+        <button data-act="edit" data-tid="${d.id}" class="w-6 h-6 rounded-md hover:bg-gray-200 items-center justify-center txt3 hover:text-indigo-500 transition-colors hidden group-hover:flex flex-shrink-0" title="Edit">⋮</button>
+    </div>`;
+}
+function gridItem(d,search,idx){
+    const s=selected.has(d.id), cfg=getCfg();
+    return `<div class="item ${s?'selected':''} p-3 rounded-xl border-2 cursor-pointer card text-center" data-did="${d.id}" data-idx="${idx}" style="border-color:${s?'var(--accent)':'var(--border)'}">
+        <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center mx-auto mb-2 transition-all" style="${s?'background:var(--accent);border-color:var(--accent)':'border-color:#d1d5db'}">
+            ${s?'<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>':''}
+        </div>
+        <p class="text-xs font-semibold truncate mb-1">${hl(esc(d.name),search)}</p>
+        <span class="text-[10px] ${s?'':'txt3'} font-medium" ${s?'style="color:var(--accent)"':''}>${d.count} ${cfg.countLabel}</span>
+    </div>`;
+}
+function hl(t,s){
+    if(!s)return t;
+    return t.replace(new RegExp(`(${s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="bg-yellow-200 rounded px-0.5">$1</mark>');
+}
+
+// ===== CLICK =====
+function handleClick(id,idx,e){
+    const {filtered}=getFiltered();
+    if(e.shiftKey&&lastIdx>=0){
+        const s=Math.min(lastIdx,idx),end=Math.max(lastIdx,idx);
+        for(let i=s;i<=end;i++) if(filtered[i]) selected.add(filtered[i].id);
+    } else { selected.has(id)?selected.delete(id):selected.add(id); }
+    lastIdx=idx; render(); updateSelSummary();
+}
+
+// ===== VIEW =====
+function setView(m){
+    viewMode=m; localStorage.setItem('viewMode',m);
+    $('vList').style.cssText=m==='list'?'background:var(--accent);color:white':'';
+    $('vGrid').style.cssText=m==='grid'?'background:var(--accent);color:white':'';
+    if(m==='list'){$('vList').className='px-2 py-1.5 text-xs transition-colors';$('vGrid').className='px-2 py-1.5 text-xs transition-colors card txt2'}
+    else{$('vGrid').className='px-2 py-1.5 text-xs transition-colors';$('vList').className='px-2 py-1.5 text-xs transition-colors card txt2'}
+    render();
+}
+
+// ===== SELECT =====
+function selectAll(){const{filtered}=getFiltered();filtered.forEach(d=>selected.add(d.id));render();updateSelSummary()}
+function deselectAll(){selected.clear();lastIdx=-1;render();updateSelSummary()}
+function invertSel(){const{filtered}=getFiltered();filtered.forEach(d=>{selected.has(d.id)?selected.delete(d.id):selected.add(d.id)});render();updateSelSummary()}
+function updateSelSummary(){
+    const sum=$('selSummary'),btn=$('btnNext1'),cnt=selected.size,cfg=getCfg();
+    if(!cnt){sum.innerHTML=`<span class="text-sm txt3">Belum ada ${cfg.label} dipilih</span>`;btn.disabled=true}
+    else if(cnt===1){sum.innerHTML=`<span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:var(--accent-bg);color:var(--accent)">${cnt}</span><span class="text-xs text-amber-600 font-medium">⚠️ Min. 2 ${cfg.label}</span>`;btn.disabled=true}
+    else{
+        const total=[...selected].reduce((s,id)=>{const d=getData().find(x=>x.id===id);return s+(d?d.count:0)},0);
+        sum.innerHTML=`<span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:var(--accent-bg);color:var(--accent)">${cnt} dipilih</span><span class="text-xs txt2">${total} ${cfg.countLabel}</span>`;
+        btn.disabled=false;
+    }
+}
+
+// ===== CONTEXT MENU =====
+function showCtx(e,id){
+    ctxId=id; const m=$('ctxMenu'); m.classList.remove('hidden');
+    m.style.left=Math.max(5,Math.min(e.clientX,innerWidth-210))+'px';
+    m.style.top=Math.max(5,Math.min(e.clientY,innerHeight-200))+'px';
+}
+document.addEventListener('click',()=>$('ctxMenu').classList.add('hidden'));
+function ctxEdit(){openEdit(ctxId)}
+function ctxDel(){
+    const d=getData().find(x=>x.id===ctxId);
+    if(d&&confirm(`Hapus "${d.name}"?`)){setData(getData().filter(x=>x.id!==ctxId));selected.delete(ctxId);render();updateSelSummary();renderDash();renderEntityTabs();toast(`"${d.name}" dihapus`,'success')}
+}
+function ctxDup(){
+    const d=getData().find(x=>x.id===ctxId);
+    if(d){const data=getData();data.push({id:getNextId(),name:d.name+' (copy)',count:0});setData(data);render();renderDash();renderEntityTabs();toast('Data diduplikat','success')}
+}
+function ctxFindSimilar(){
+    const d=getData().find(x=>x.id===ctxId);
+    if(!d)return; deselectAll();
+    getData().forEach(o=>{if(sim(d.name,o.name)>=0.5)selected.add(o.id)});
+    render();updateSelSummary();toast(`${selected.size} ${getCfg().label} mirip "${d.name}" ditemukan`,'info');
+}
+
+// ===== EDIT =====
+function openEdit(id){
+    const d=getData().find(x=>x.id===id);if(!d)return;
+    $('editId').value=id;$('editName').value=d.name;$('editCount').value=d.count;
+    $('editTitle').textContent=`Edit ${getCfg().label}`;
+    openModal('editModal');setTimeout(()=>$('editName').focus(),100);
+}
+function saveEdit(){
+    const id=parseInt($('editId').value),name=$('editName').value.trim(),count=parseInt($('editCount').value)||0;
+    if(!name)return toast('Nama tidak boleh kosong','error');
+    const d=getData().find(x=>x.id===id);if(d){d.name=name;d.count=count;setData(getData())}
+    closeModal('editModal');render();renderDash();renderEntityTabs();toast(`${getCfg().label} diperbarui`,'success');
+}
+function deleteItem(){
+    const id=parseInt($('editId').value),d=getData().find(x=>x.id===id);
+    if(d&&confirm(`Hapus "${d.name}"?`)){setData(getData().filter(x=>x.id!==id));selected.delete(id);closeModal('editModal');render();updateSelSummary();renderDash();renderEntityTabs();toast(`"${d.name}" dihapus`,'success')}
+}
+
+// ===== STEPPER =====
+function renderStepper(){
+    const steps=[{l:'Pilih Duplikat'},{l:'Nama Target'},{l:'Review & Merge'}];
+    $('stepper').innerHTML=steps.map((s,i)=>{
+        const n=i+1,active=n===curStep,done=n<curStep;
+        const circleStyle=done?'background:#22c55e;color:white':active?'background:var(--accent);color:white':'background:var(--bg3);color:var(--text3)';
+        const labelStyle=done?'color:#15803d':active?'color:var(--accent)':'color:var(--text3)';
+        return `${i>0?`<div class="h-1 w-12 sm:w-20 mx-2 rounded-full step-conn" style="background:${n<=curStep?'#22c55e':'var(--bg3)'}"></div>`:''}<div class="flex items-center gap-2 cursor-pointer" onclick="goStep(${n})">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all shadow-sm" style="${circleStyle}">${done?'✓':n}</div>
+            <span class="text-sm font-semibold hidden sm:inline" style="${labelStyle}">${s.l}</span>
+        </div>`;
+    }).join('');
+}
+
+// ===== STEP NAV =====
+function goStep(s){
+    if(s===2&&selected.size<2)return;
+    if(s===3&&!targetName.trim())return;
+    curStep=s; renderStepper();
+    ['step1','step2','step3','successPanel'].forEach(id=>$(id).classList.add('hidden'));
+    if(s===1){$('step1').classList.remove('hidden');render()}
+    else if(s===2){$('step2').classList.remove('hidden');renderStep2()}
+    else if(s===3){$('step3').classList.remove('hidden');renderStep3()}
+    scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== STEP 2 =====
+function renderStep2(){
+    const data=getData(), sel=data.filter(d=>selected.has(d.id)), cfg=getCfg();
+    $('step2Title').textContent=`Langkah 2: Tentukan Nama ${cfg.label} yang Benar`;
+    $('tagLabel').textContent=`${cfg.label} yang akan digabung:`;
+    $('previewLabel').textContent=`Nama ${cfg.label} target:`;
+    const tags=$('selTags');
+    tags.innerHTML=sel.map(d=>`<span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border" style="background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)">
+        ${esc(d.name)} <span class="opacity-60">(${d.count})</span>
+        <button data-rmid="${d.id}" class="hover:text-red-500 ml-0.5 text-lg leading-none">×</button>
+    </span>`).join('');
+    tags.querySelectorAll('[data-rmid]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();selected.delete(parseInt(b.dataset.rmid));if(selected.size<2)goStep(1);else{renderStep2();updateSelSummary()}}));
+
+    // AI Suggestion
+    const best=[...sel].sort((a,b)=>b.count-a.count);
+    const proper=sel.filter(d=>/^[A-Z]/.test(d.name));
+    const suggs=[...new Set([best[0]?.name,proper.sort((a,b)=>b.name.length-a.name.length)[0]?.name].filter(Boolean))];
+    const ai=$('aiSuggest'),aib=$('aiSuggestBtns');
+    if(suggs.length){ai.classList.remove('hidden');
+        aib.innerHTML=suggs.map((s,i)=>`<button data-sug="${i}" class="px-3 py-1.5 rounded-lg text-xs font-bold border-2 flex items-center gap-1" style="${i===0?'border-color:var(--accent);background:var(--accent-bg);color:var(--accent)':'border-color:var(--border)'}">${i===0?'⭐ ':''}${esc(s)}</button>`).join('');
+        aib.querySelectorAll('[data-sug]').forEach(b=>b.addEventListener('click',()=>selTarget(suggs[parseInt(b.dataset.sug)])));
+    } else ai.classList.add('hidden');
+
+    // Quick select
+    const qs=$('quickSel');
+    qs.innerHTML=sel.map((d,i)=>`<button data-qs="${i}" class="px-3 py-2 border-2 rounded-xl text-xs font-semibold transition-all hover:border-emerald-400 hover:bg-emerald-50" style="border-color:${targetName===d.name?'#10b981;background:#ecfdf5;color:#065f46':'var(--border)'}">${esc(d.name)}</button>`).join('');
+    qs.querySelectorAll('[data-qs]').forEach(b=>b.addEventListener('click',()=>selTarget(sel[parseInt(b.dataset.qs)].name)));
+    $('targetInput').value=targetName;
+    updatePreview();
+}
+function selTarget(n){targetName=n;$('targetInput').value=n;updatePreview();renderStep2()}
+function capitalizeTarget(){const i=$('targetInput');i.value=i.value.replace(/\b\w/g,c=>c.toUpperCase());updatePreview()}
+function updatePreview(){
+    const v=$('targetInput').value.trim();targetName=v;
+    const p=$('targetPreview'),btn=$('btnNext2'),vd=$('nameValid'),cfg=getCfg();
+    if(v){
+        p.classList.remove('hidden');$('previewName').textContent=v;btn.disabled=false;
+        vd.classList.remove('hidden');
+        const ext=getData().some(d=>d.name===v&&!selected.has(d.id));
+        vd.innerHTML=ext?`⚠️ <span class="text-amber-600">Nama ini sudah ada di ${cfg.label} lain. Buku akan digabung.</span>`
+            :`✅ <span class="text-emerald-600">Nama tersedia</span>`;
+    } else {p.classList.add('hidden');vd.classList.add('hidden');btn.disabled=true}
+}
+
+// ===== STEP 3 =====
+function renderStep3(){
+    $('confirmHint').textContent=targetName;$('confirmInput').value='';
+    const req=$('cfgConfirm')?.checked!==false;
+    $('confirmSec').classList.toggle('hidden',!req);
+    $('btnMerge').disabled=req;
+    setReviewTab('merge');
+}
+function setReviewTab(tab){
+    ['rMerge','rBefore','rAfter'].forEach(id=>{
+        const el=$(id),t=id.replace('r','').toLowerCase();
+        el.className=`tab-btn ${tab===t?'active':'txt3'} px-4 py-1.5 rounded-lg text-xs font-bold transition-all`;
+    });
+    const data=getData(),sel=data.filter(d=>selected.has(d.id)),total=sel.reduce((s,d)=>s+d.count,0);
+    const isNew=!sel.some(d=>d.name===targetName),removed=isNew?sel.length:sel.length-1;
+    const cfg=getCfg(),dg=$('diagram');
+    if(tab==='merge'){
+        dg.innerHTML=`<div class="card-alt rounded-xl p-4 border" style="border-color:var(--border)">
+            <p class="text-[10px] font-extrabold txt3 uppercase tracking-wider mb-3">${cfg.label} yang terlibat:</p>
+            <div class="space-y-2">${sel.map(d=>{
+                const isT=d.name===targetName;
+                return `<div class="flex items-center gap-3 card rounded-lg px-4 py-2.5 border ${isT?'border-emerald-300 bg-emerald-50/50':'border-red-200 bg-red-50/30'}">
+                    <span class="${isT?'text-emerald-500':'text-red-400'} flex-shrink-0">${isT?'✓':'✗'}</span>
+                    <span class="text-sm ${isT?'font-bold text-emerald-900':'text-red-700 line-through'} flex-1">${esc(d.name)}</span>
+                    <span class="text-xs ${isT?'text-emerald-600 bg-emerald-100':'text-red-600 bg-red-100'} px-2 py-0.5 rounded-full font-semibold">${d.count}</span>
+                    <span class="text-[10px] font-extrabold ${isT?'text-emerald-600 bg-emerald-200 px-2 py-0.5 rounded-full':'text-red-500'}">${isT?'KEEP':'MERGE'}</span>
+                </div>`;
+            }).join('')}</div></div>
+            <div class="flex justify-center my-2"><div class="merge-arrow text-emerald-500"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg></div></div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 text-center">
+                <p class="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider mb-1">Hasil Merge</p>
+                <p class="text-xl font-black text-emerald-900">${esc(targetName)}</p>
+                <p class="text-sm text-emerald-700 mt-1 font-semibold">${total} ${cfg.countLabel} total</p>
+                ${isNew?`<p class="text-[10px] text-amber-600 mt-1 font-medium">📝 Nama baru</p>`:''}
+            </div>`;
+    } else if(tab==='before'){
+        const all=[...data].sort((a,b)=>a.name.localeCompare(b.name));
+        dg.innerHTML=`<div class="card-alt rounded-xl p-4 border" style="border-color:var(--border)">
+            <p class="text-[10px] font-extrabold txt3 uppercase tracking-wider mb-3">Daftar ${cfg.label} Saat Ini (${all.length}):</p>
+            <div class="space-y-1 max-h-[250px] overflow-y-auto sb">${all.map(d=>`
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg ${selected.has(d.id)?'bg-amber-50 border border-amber-200':''}">
+                    <span class="text-xs ${selected.has(d.id)?'font-bold text-amber-800':'txt2'}">${selected.has(d.id)?'⚠ ':''}${esc(d.name)}</span>
+                    <span class="text-[10px] txt3">${d.count}</span>
+                </div>`).join('')}</div></div>`;
+    } else {
+        const after=data.filter(d=>!selected.has(d.id));
+        after.push({id:0,name:targetName,count:total});
+        after.sort((a,b)=>a.name.localeCompare(b.name));
+        dg.innerHTML=`<div class="card-alt rounded-xl p-4 border" style="border-color:var(--border)">
+            <p class="text-[10px] font-extrabold txt3 uppercase tracking-wider mb-3">Daftar ${cfg.label} Setelah Merge (${after.length}):</p>
+            <div class="space-y-1 max-h-[250px] overflow-y-auto sb">${after.map(d=>`
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg ${d.name===targetName?'bg-emerald-50 border border-emerald-200':''}">
+                    <span class="text-xs ${d.name===targetName?'font-bold text-emerald-800':'txt2'}">${d.name===targetName?'✓ ':''}${esc(d.name)}</span>
+                    <span class="text-[10px] ${d.name===targetName?'text-emerald-600 font-bold':'txt3'}">${d.count}</span>
+                </div>`).join('')}
+            </div>
+            <div class="mt-3 pt-3 border-t flex items-center justify-between text-xs" style="border-color:var(--border)">
+                <span class="txt3">Perubahan: <strong class="text-red-600">${data.length} → ${after.length}</strong></span>
+                <span class="text-emerald-600 font-bold">-${data.length-after.length} duplikat</span>
+            </div></div>`;
+    }
+    $('mergeStats').innerHTML=`
+        <div class="card-alt rounded-xl p-3 text-center border" style="border-color:var(--border)"><p class="text-2xl font-black" style="color:var(--accent)">${sel.length}</p><p class="text-[10px] font-semibold" style="color:var(--accent)">Dipilih</p></div>
+        <div class="card-alt rounded-xl p-3 text-center border" style="border-color:var(--border)"><p class="text-2xl font-black text-red-700">${removed}</p><p class="text-[10px] text-red-600 font-semibold">Dihapus</p></div>
+        <div class="card-alt rounded-xl p-3 text-center border" style="border-color:var(--border)"><p class="text-2xl font-black text-emerald-700">${total}</p><p class="text-[10px] text-emerald-600 font-semibold">Total ${cfg.countLabel}</p></div>`;
+}
+function checkConfirm(){$('btnMerge').disabled=$('confirmInput').value.trim()!==targetName}
+
+// ===== EXECUTE MERGE =====
+function executeMerge(){
+    let data=getData();
+    const sel=data.filter(d=>selected.has(d.id)),total=sel.reduce((s,d)=>s+d.count,0);
+    const origData=sel.map(d=>({name:d.name,count:d.count}));
+    const exist=sel.find(d=>d.name===targetName);
+    data=data.filter(d=>!selected.has(d.id));
+    data.push({id:exist?.id||getNextId(),name:targetName,count:total});
+    setData(data);
+    const entry={id:Date.now(),date:new Date().toLocaleString('id-ID'),entity:curEntity,merged:sel.map(d=>d.name),target:targetName,totalCount:total,removedCount:exist?sel.length-1:sel.length,originalData:origData};
+    history.unshift(entry);localStorage.setItem('mergeHistory',JSON.stringify(history));
+    showSuccess(entry);
+}
+function showSuccess(e){
+    const cfg=getCfg();
+    ['step1','step2','step3'].forEach(id=>$(id).classList.add('hidden'));
+    $('successPanel').classList.remove('hidden');
+    $('successMsg').textContent=`${e.merged.length} ${cfg.label} → "${e.target}"`;
+    $('successDetail').innerHTML=`<div class="flex items-center gap-2 mb-3"><span class="text-lg">${cfg.icon}</span><p class="text-[10px] font-extrabold txt3 uppercase tracking-wider">${cfg.label} — Detail Merge</p></div>
+        <div class="space-y-1.5">${e.merged.map(n=>`<div class="flex items-center gap-2">
+            ${n===e.target?'<span class="text-emerald-500">✓</span>':'<span class="text-red-400">→</span>'}
+            <span class="text-sm ${n===e.target?'font-bold text-emerald-800':'txt3 line-through'}">${esc(n)}</span>
+            ${n===e.target?'<span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold ml-auto">TARGET</span>':''}
+        </div>`).join('')}</div>
+        <div class="mt-3 pt-3 border-t space-y-1" style="border-color:var(--border)">
+            <div class="flex justify-between text-xs"><span class="txt3">Total buku:</span><span class="font-bold">${e.totalCount}</span></div>
+            <div class="flex justify-between text-xs"><span class="txt3">Waktu:</span><span class="txt2">${esc(e.date)}</span></div>
+        </div>`;
+    curStep=4;renderStepper();renderDash();renderEntityTabs();
+    if($('cfgConfetti')?.checked!==false)confetti();
+    toast('Merge berhasil! 🎉','success');
+}
+
+// ===== CONFETTI =====
+function confetti(){
+    const colors=['#6366f1','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444','#8b5cf6'];
+    for(let i=0;i<60;i++){
+        const p=document.createElement('div');p.className='confetti-piece';
+        p.style.left=Math.random()*100+'vw';p.style.width=(Math.random()*8+4)+'px';p.style.height=(Math.random()*8+4)+'px';
+        p.style.background=colors[Math.floor(Math.random()*colors.length)];
+        p.style.borderRadius=Math.random()>.5?'50%':'2px';
+        p.style.animationDuration=(Math.random()*2+1.5)+'s';p.style.animationDelay=(Math.random()*.5)+'s';
+        document.body.appendChild(p);setTimeout(()=>p.remove(),4000);
+    }
+}
+
+// ===== RESET =====
+function resetAll(){
+    selected.clear();targetName="";curStep=1;lastIdx=-1;
+    $('searchInput').value='';$('successPanel').classList.add('hidden');$('step1').classList.remove('hidden');
+    renderStepper();render();updateSelSummary();renderDash();renderEntityTabs();
+}
+
+// ===== HISTORY =====
+function showHistory(){
+    openModal('historyModal'); renderHistory();
+}
+function renderHistory(){
+    const filter=$('historyFilter').value;
+    const filtered=filter==='all'?history:history.filter(h=>h.entity===filter);
+    const c=$('historyContent');
+    if(!filtered.length){c.innerHTML='<div class="text-center py-8 txt3"><p class="text-3xl mb-2">📭</p><p class="text-sm font-medium">Belum ada riwayat merge</p></div>';return}
+    c.innerHTML=filtered.map((h,i)=>{
+        const ecfg=ENTITIES[h.entity]||ENTITIES.publisher;
+        return `<div class="p-3 rounded-xl border ${i>0?'mt-2':''} hover:border-indigo-200 transition-colors card" style="border-color:var(--border)">
+            <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm">${ecfg.icon}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--accent-bg);color:var(--accent)">${ecfg.label}</span>
+                    <span class="text-[10px] txt3">${esc(h.date)}</span>
+                </div>
+                <button data-undo="${h.id}" class="text-[10px] text-amber-600 hover:text-amber-800 font-bold hover:bg-amber-50 px-2 py-1 rounded-lg flex items-center gap-1">↩️ Undo</button>
+            </div>
+            <div class="space-y-1">${h.merged.map(n=>`<div class="flex items-center gap-2">
+                ${n===h.target?'<span class="text-emerald-500 text-xs">✓</span>':'<span class="txt3 text-xs">→</span>'}
+                <span class="text-xs ${n===h.target?'font-bold text-emerald-800':'txt3 line-through'}">${esc(n)}</span>
+            </div>`).join('')}</div>
+            <div class="mt-2 flex gap-3 text-[10px] txt3"><span>${h.totalCount} buku</span><span>•</span><span>${h.removedCount} dihapus</span></div>
+        </div>`;
+    }).join('');
+    c.querySelectorAll('[data-undo]').forEach(b=>b.addEventListener('click',()=>undoMerge(parseInt(b.dataset.undo))));
+}
+function undoMerge(hid){
+    const e=history.find(h=>h.id===hid);
+    if(!e||!confirm(`Undo merge "${e.target}"?\n\nIni mengembalikan ${e.merged.length} data ke kondisi semula.`))return;
+    const entity=e.entity||'publisher';
+    let data=allData[entity];
+    data=data.filter(d=>d.name!==e.target);
+    if(e.originalData?.length){e.originalData.forEach(od=>data.push({id:nextIds[entity]++,name:od.name,count:od.count}))}
+    else{const each=Math.floor(e.totalCount/e.merged.length);let rem=e.totalCount-each*e.merged.length;e.merged.forEach((n,i)=>data.push({id:nextIds[entity]++,name:n,count:each+(i===0?rem:0)}))}
+    allData[entity]=data;localStorage.setItem('data_'+entity,JSON.stringify(data));
+    history=history.filter(h=>h.id!==hid);localStorage.setItem('mergeHistory',JSON.stringify(history));
+    closeModal('historyModal');
+    if(entity===curEntity)resetAll();
+    else{renderDash();renderEntityTabs()}
+    toast('✅ Merge berhasil di-undo!','info');
+}
+function undoLast(){if(history.length)undoMerge(history[0].id)}
+function clearHistory(){
+    if(!confirm('Hapus semua riwayat?'))return;
+    history=[];localStorage.setItem('mergeHistory','[]');renderHistory();toast('Riwayat dihapus','success');
+}
+
+// ===== ADD ITEM =====
+function showAddItem(){
+    const cfg=getCfg();$('addTitle').textContent=`Tambah ${cfg.label}`;$('addDesc').textContent=`Tambahkan ${cfg.label.toLowerCase()} baru ke daftar`;
+    $('addNameLabel').textContent=`Nama ${cfg.label}`;$('newName').value='';$('newCount').value='';$('addWarn').classList.add('hidden');
+    openModal('addModal');setTimeout(()=>$('newName').focus(),100);
+}
+function addItem(){
+    const name=$('newName').value.trim(),count=parseInt($('newCount').value)||0;
+    if(!name)return toast('Nama tidak boleh kosong!','error');
+    const existing=getData().find(d=>d.name.toLowerCase()===name.toLowerCase());
+    const warn=$('addWarn');
+    if(existing&&!warn.dataset.confirmed){
+        warn.textContent=`⚠️ "${existing.name}" sudah ada (${existing.count} buku). Klik Tambah lagi untuk tetap menambahkan.`;
+        warn.classList.remove('hidden');warn.dataset.confirmed='true';return;
+    }
+    const data=getData();data.push({id:getNextId(),name,count});setData(data);
+    closeModal('addModal');delete warn.dataset.confirmed;
+    render();renderDash();renderEntityTabs();toast(`"${name}" ditambahkan!`,'success');
+}
+
+// ===== IMPORT/EXPORT =====
+function showImportExport(){
+    $('ioEntityLabel').textContent=`Data ${getCfg().label} (${getData().length} item)`;
+    openModal('ioModal');setIOTab('import');
+}
+function setIOTab(t){
+    $('importPanel').classList.toggle('hidden',t!=='import');
+    $('exportPanel').classList.toggle('hidden',t!=='export');
+    $('ioImport').className=`tab-btn ${t==='import'?'active':'txt3'} flex-1 py-2 rounded-lg text-xs font-bold transition-all`;
+    $('ioExport').className=`tab-btn ${t==='export'?'active':'txt3'} flex-1 py-2 rounded-lg text-xs font-bold transition-all`;
+}
+function importText(){
+    const txt=$('importData').value.trim();if(!txt)return toast('Data kosong!','error');
+    const lines=txt.split('\n').filter(l=>l.trim());
+    const items=lines.map(l=>{const p=l.split('|').map(s=>s.trim());return{id:getNextId(),name:p[0],count:parseInt(p[1])||0}}).filter(d=>d.name);
+    if($('importReplace').checked) setData(items); else{const data=getData();data.push(...items);setData(data)}
+    closeModal('ioModal');render();renderDash();renderEntityTabs();toast(`${items.length} ${getCfg().label} diimport!`,'success');
+}
+function importFile(e){
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=function(ev){
+        try{
+            if(file.name.endsWith('.json')){
+                const d=JSON.parse(ev.target.result);
+                if(Array.isArray(d)){setData(d.map(x=>({id:getNextId(),name:x.name||String(x),count:x.count||x.books||0})))}
+                else if(d.data){setData(d.data.map(x=>({...x,id:getNextId()})));if(d.history){history=d.history;localStorage.setItem('mergeHistory',JSON.stringify(history))}}
+            }else{$('importData').value=ev.target.result;importText();return}
+            closeModal('ioModal');render();renderDash();renderEntityTabs();toast('File berhasil diimport!','success');
+        }catch(err){toast('Format file tidak valid!','error')}
+    };reader.readAsText(file);e.target.value='';
+}
+function expJSON(){
+    dl(JSON.stringify({entity:curEntity,data:getData(),history:history.filter(h=>h.entity===curEntity),exportDate:new Date().toISOString()},null,2),`${curEntity}s.json`,'application/json');
+    toast('Exported ke JSON!','success');
+}
+function expCSV(){
+    let csv=`Nama ${getCfg().label},Jumlah Buku\n`;
+    getData().forEach(d=>{csv+=`"${d.name.replace(/"/g,'""')}",${d.count}\n`});
+    dl(csv,`${curEntity}s.csv`,'text/csv');toast('Exported ke CSV!','success');
+}
+function expSQL(){
+    const cfg=getCfg(); let sql=`-- Merge ${cfg.label} SQL Queries\n-- Generated: ${new Date().toLocaleString()}\n-- Entity: ${curEntity}\n\n`;
+    const h=history.filter(h=>h.entity===curEntity);
+    h.forEach(e=>{
+        e.merged.filter(n=>n!==e.target).forEach(old=>{
+            const table=curEntity==='publisher'?'publishers':curEntity==='author'?'authors':curEntity==='place'?'publish_places':'subjects';
+            const col=curEntity==='publisher'?'publisher':curEntity==='author'?'author':curEntity==='place'?'publish_place':'subject';
+            sql+=`UPDATE books SET ${col} = '${e.target.replace(/'/g,"''")}' WHERE ${col} = '${old.replace(/'/g,"''")}';`+'\n';
+            sql+=`DELETE FROM ${table} WHERE name = '${old.replace(/'/g,"''")}';`+'\n';
+        });sql+='\n';
+    });
+    if(!h.length) sql+='-- Belum ada merge history untuk tipe ini.\n';
+    dl(sql,`merge_${curEntity}_queries.sql`,'text/plain');toast('Exported ke SQL!','success');
+}
+function expClip(){
+    const txt=getData().map(d=>`${d.name} | ${d.count}`).join('\n');
+    navigator.clipboard.writeText(txt).then(()=>toast('Copied!','success'));
+}
+function dl(c,f,t){const b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=f;a.click();URL.revokeObjectURL(u)}
+
+// ===== SETTINGS =====
+function showSettings(){openModal('settingsModal')}
+function showShortcuts(){openModal('shortcutsModal')}
+function resetAllData(){
+    if(!confirm('Reset SEMUA data ke default? Riwayat merge juga akan dihapus.'))return;
+    ENTITY_KEYS.forEach(k=>{allData[k]=JSON.parse(JSON.stringify(ENTITIES[k].sample));localStorage.removeItem('data_'+k);nextIds[k]=Math.max(...allData[k].map(d=>d.id),0)+1});
+    history=[];localStorage.removeItem('mergeHistory');
+    closeModal('settingsModal');resetAll();toast('Data direset ke default!','info');
+}
+
+// ===== MODAL =====
+function openModal(id){const m=$(id);m.classList.remove('hidden');m.classList.add('flex')}
+function closeModal(id){const m=$(id);m.classList.add('hidden');m.classList.remove('flex')}
+
+// ===== TOAST =====
+function toast(msg,type='info'){
+    const colors={success:'bg-green-600',error:'bg-red-600',info:'bg-indigo-600',warning:'bg-amber-600'};
+    const t=document.createElement('div');
+    t.className=`toast ${colors[type]||colors.info} text-white px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-sm font-medium pointer-events-auto max-w-sm text-center`;
+    t.textContent=msg;$('toastBox').appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown',function(e){
+    const tag=document.activeElement?.tagName,inInput=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
+    if(e.key==='Escape'){['historyModal','addModal','editModal','ioModal','shortcutsModal','settingsModal','batchModal'].forEach(closeModal);return}
+    if(e.key==='?'&&!inInput){e.preventDefault();showShortcuts();return}
+    if(e.altKey){
+        const idx=parseInt(e.key)-1;
+        if(idx>=0&&idx<ENTITY_KEYS.length){e.preventDefault();switchEntity(ENTITY_KEYS[idx]);return}
+    }
+    if(e.ctrlKey||e.metaKey){
+        switch(e.key.toLowerCase()){
+            case 'f':e.preventDefault();$('searchInput').focus();break;
+            case 'n':e.preventDefault();showAddItem();break;
+            case 'd':e.preventDefault();toggleDark();break;
+            case 'h':e.preventDefault();showHistory();break;
+            case 'e':e.preventDefault();showImportExport();break;
+            case 'g':e.preventDefault();runScan();break;
+            case 'z':if(history.length){e.preventDefault();undoLast()}break;
+        }
+    }
+});
+
+// ===== START =====
+init();
+</script>
+</body>
+</html>
